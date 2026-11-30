@@ -1,0 +1,141 @@
+"""ToolArk Android 自检：数据一致性 / 版本号一致性 / 分类完整性 / 更新清单格式。
+
+适配桌面端 scripts/selfcheck.py 的思路，送达前必须全绿。
+
+用法：python scripts/selfcheck.py
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+
+
+def check_version() -> list[str]:
+    """package.json / capacitor.config / build.gradle 的版本号与 versionCode 一致。"""
+    problems: list[str] = []
+    pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    ver = pkg.get("version", "")
+    print(f"package.json version: {ver}")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", ver):
+        problems.append(f"版本号格式不规范：{ver}（应为 x.y.z）")
+
+    gradle = (ROOT / "android" / "app" / "build.gradle").read_text(encoding="utf-8")
+    # build.gradle 从 package.json 读取版本，确认没有硬编码残留
+    if re.search(r'versionName\s+"\d+\.\d+', gradle):
+        problems.append("build.gradle 仍硬编码 versionName，应改为从 package.json 读取")
+
+    conf = (ROOT / "android" / "app" / "src" / "main" / "assets" / "capacitor.config.json")
+    if conf.exists():
+        try:
+            cfg = json.loads(conf.read_text(encoding="utf-8"))
+            print(f"capacitor appName: {cfg.get('appName')}")
+        except json.JSONDecodeError as e:
+            problems.append(f"capacitor.config.json 解析失败：{e}")
+    return problems
+
+
+def check_data() -> list[str]:
+    """应用数据：14 类齐全、字段完整、无黑洞仓库。"""
+    problems: list[str] = []
+    raw = json.loads((SRC / "data" / "apps-raw.json").read_text(encoding="utf-8"))
+    total = 0
+    for cat, items in raw.items():
+        if not items:
+            problems.append(f"分类 {cat} 为空")
+        for item in items:
+            total += 1
+            for key in ("fullName", "description", "repo", "license"):
+                if not item.get(key):
+                    problems.append(f"{item.get('fullName', '?')} 缺少 {key}")
+            if not item.get("fullName", "").startswith("https://") and "/" not in item.get("fullName", ""):
+                problems.append(f"fullName 格式异常：{item.get('fullName')}")
+            if item.get("stars", 0) < 0:
+                problems.append(f"stars 异常：{item.get('fullName')}")
+    print(f"apps: {total} 条，{len(raw)} 个分类")
+    if len(raw) != 14:
+        problems.append(f"分类数应为 14，实际 {len(raw)}")
+
+    # 分类常量与 raw 数据一致
+    apps_ts = (SRC / "data" / "apps.ts").read_text(encoding="utf-8")
+    for cat in raw:
+        if f"id: '{cat}'" not in apps_ts and f"'{cat}'" not in apps_ts:
+            problems.append(f"分类 {cat} 未在 apps.ts 的 CATEGORIES 中定义")
+    return problems
+
+
+def check_shots() -> list[str]:
+    """截图数据：URL 合法且走可达镜像。"""
+    problems: list[str] = []
+    shots = json.loads((SRC / "data" / "shots-raw.json").read_text(encoding="utf-8"))
+    with_shots = sum(1 for v in shots.values() if v)
+    total = sum(len(v) for v in shots.values())
+    print(f"shots: {with_shots} 个仓库有截图，共 {total} 张")
+    for repo, urls in shots.items():
+        for url in urls:
+            if not url.startswith("https://"):
+                problems.append(f"截图 URL 非 HTTPS：{repo} {url[:60]}")
+            # raw.githubusercontent 直连国内不可达，必须走镜像
+            if url.startswith("https://raw.githubusercontent.com/") or url.startswith("https://user-images.githubusercontent.com/"):
+                problems.append(f"截图未走 gh-proxy 镜像：{repo} {url[:60]}")
+    return problems
+
+
+def check_latest() -> list[str]:
+    """更新清单（若已生成）：版本 / URL / SHA256 格式。"""
+    problems: list[str] = []
+    path = ROOT / "latest-android.json"
+    if not path.exists():
+        print("latest-android.json: 未生成（发布前会生成）")
+        return problems
+    data = json.loads(path.read_text(encoding="utf-8"))
+    print(f"latest-android.json version: {data.get('version')}")
+    for key in ("version", "notes", "pub_date", "apk"):
+        if key not in data:
+            problems.append(f"latest-android.json 缺少 {key}")
+    apk = data.get("apk", {})
+    if not re.fullmatch(r"[0-9a-f]{64}", apk.get("sha256", "")):
+        problems.append(f"APK SHA256 格式异常：{apk.get('sha256', '')[:20]}")
+    if not apk.get("url", "").startswith("https://"):
+        problems.append("APK 下载地址非 HTTPS")
+    if data.get("platform") != "android":
+        problems.append(f"platform 应为 android，实际 {data.get('platform')}")
+    return problems
+
+
+def check_signing() -> list[str]:
+    """签名密钥不应入库。"""
+    problems: list[str] = []
+    jks = list(ROOT.glob("android/app/*.jks")) + list(ROOT.glob("android/app/*.keystore"))
+    print(f"签名密钥文件：{len(jks)} 个（应被 .gitignore 排除）")
+    ignore = (ROOT / ".gitignore").read_text(encoding="utf-8") if (ROOT / ".gitignore").exists() else ""
+    if jks and "*.jks" not in ignore:
+        problems.append("存在 .jks 但 .gitignore 未排除，签名密钥可能泄露")
+    if ".github-token" not in ignore:
+        problems.append(".gitignore 未排除 .github-token")
+    return problems
+
+
+def main() -> int:
+    print("=== ToolArk Android 自检 ===")
+    problems = []
+    for check in (check_version, check_data, check_shots, check_latest, check_signing):
+        print(f"\n[{check.__name__}]")
+        problems.extend(check())
+
+    print("\n" + "=" * 40)
+    if problems:
+        print(f"发现 {len(problems)} 个问题：")
+        for p in problems:
+            print(f"  ✗ {p}")
+        return 1
+    print("ALL GREEN")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

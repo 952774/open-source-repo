@@ -1,0 +1,1919 @@
+{
+  "dev": [
+    {
+      "id": "termux-app",
+      "name": "Termux App",
+      "fullName": "termux/termux-app",
+      "category": "dev",
+      "description": "Termux - a terminal emulator application for Android OS extendible by variety of packages.",
+      "stars": 65897,
+      "license": "见仓库",
+      "pushedAt": "2026-11-05",
+      "homepage": "https://f-droid.org/en/packages/com.termux",
+      "repo": "https://github.com/termux/termux-app",
+      "topics": [
+        "android",
+        "hacktoberfest",
+        "linux",
+        "terminal",
+        "termux"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "libchecker",
+      "name": "LibChecker",
+      "fullName": "LibChecker/LibChecker",
+      "category": "dev",
+      "description": "An app to view libraries used in apps in your device.",
+      "stars": 7373,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "",
+      "repo": "https://github.com/LibChecker/LibChecker",
+      "topics": [
+        "android",
+        "f-droid",
+        "fdroid",
+        "kotlin"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "markor",
+      "name": "Markor",
+      "fullName": "gsantner/markor",
+      "category": "dev",
+      "description": "Text editor - Notes, ToDo & Filemanager (for Android) - Markdown, todo.txt, plaintext, math, ..",
+      "stars": 6490,
+      "license": "见仓库",
+      "pushedAt": "2026-11-18",
+      "homepage": "https://github.com/gsantner/markor/discussions/2269",
+      "repo": "https://github.com/gsantner/markor",
+      "topics": [
+        "android-app",
+        "asciidoc",
+        "clipboard",
+        "csv-reader",
+        "editor",
+        "education",
+        "filemanager",
+        "markdown"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "termux-api",
+      "name": "Termux Api",
+      "fullName": "termux/termux-api",
+      "category": "dev",
+      "description": "Termux add-on app which exposes device functionality as API to command line programs.",
+      "stars": 4726,
+      "license": "见仓库",
+      "pushedAt": "2026-09-17",
+      "homepage": "https://f-droid.org/en/packages/com.termux.api/",
+      "repo": "https://github.com/termux/termux-api",
+      "topics": [
+        "android",
+        "termux"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "orgzly-android",
+      "name": "Orgzly Android",
+      "fullName": "orgzly/orgzly-android",
+      "category": "dev",
+      "description": "Outliner for taking notes and managing to-do lists",
+      "stars": 2818,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-01-29",
+      "homepage": "https://www.orgzly.com",
+      "repo": "https://github.com/orgzly/orgzly-android",
+      "topics": [
+        "android",
+        "mobile",
+        "notes",
+        "org-mode",
+        "orgzly",
+        "outliner",
+        "productivity",
+        "tasks"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "xed-editor",
+      "name": "Xed Editor",
+      "fullName": "Xed-Editor/Xed-Editor",
+      "category": "dev",
+      "description": "Advanced Text Editor for Android ",
+      "stars": 2461,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://xed-editor.app",
+      "repo": "https://github.com/Xed-Editor/Xed-Editor",
+      "topics": [
+        "android",
+        "android-app",
+        "android-application",
+        "code",
+        "code-editor",
+        "code-editor-mobile",
+        "codeeditor",
+        "fileviewer"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "termux-widget",
+      "name": "Termux Widget",
+      "fullName": "termux/termux-widget",
+      "category": "dev",
+      "description": "Termux add-on app which adds shortcuts to commands on the home screen.",
+      "stars": 1873,
+      "license": "见仓库",
+      "pushedAt": "2026-01-21",
+      "homepage": "https://f-droid.org/en/packages/com.termux.widget",
+      "repo": "https://github.com/termux/termux-widget",
+      "topics": [
+        "android",
+        "termux"
+      ],
+      "language": "Java"
+    }
+  ],
+  "system": [
+    {
+      "id": "magisk",
+      "name": "Magisk",
+      "fullName": "topjohnwu/Magisk",
+      "category": "system",
+      "description": "The Magic Mask for Android",
+      "stars": 64373,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-24",
+      "homepage": "",
+      "repo": "https://github.com/topjohnwu/Magisk",
+      "topics": [],
+      "language": "Kotlin"
+    },
+    {
+      "id": "shizuku",
+      "name": "Shizuku",
+      "fullName": "RikkaApps/Shizuku",
+      "category": "system",
+      "description": "Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.",
+      "stars": 34941,
+      "license": "Apache-2.0",
+      "pushedAt": "2025-06-18",
+      "homepage": "",
+      "repo": "https://github.com/RikkaApps/Shizuku",
+      "topics": [],
+      "language": "Kotlin"
+    },
+    {
+      "id": "kernelsu",
+      "name": "KernelSU",
+      "fullName": "tiann/KernelSU",
+      "category": "system",
+      "description": "A Kernel based root solution for Android",
+      "stars": 21141,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://kernelsu.org",
+      "repo": "https://github.com/tiann/KernelSU",
+      "topics": [
+        "android",
+        "kernel",
+        "kernelsu",
+        "root",
+        "su"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "appmanager",
+      "name": "AppManager",
+      "fullName": "MuntashirAkon/AppManager",
+      "category": "system",
+      "description": "A full-featured package manager and viewer for Android",
+      "stars": 9755,
+      "license": "见仓库",
+      "pushedAt": "2026-11-03",
+      "homepage": "http://muntashir.dev/AppManager/",
+      "repo": "https://github.com/MuntashirAkon/AppManager",
+      "topics": [
+        "adb",
+        "android",
+        "apks",
+        "material-design",
+        "package-manager"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "materialfiles",
+      "name": "MaterialFiles",
+      "fullName": "zhanghai/MaterialFiles",
+      "category": "system",
+      "description": "Material Design file manager for Android",
+      "stars": 9573,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-10-15",
+      "homepage": "https://play.google.com/store/apps/details?id=me.zhanghai.android.files",
+      "repo": "https://github.com/zhanghai/MaterialFiles",
+      "topics": [
+        "android",
+        "android-application",
+        "file-manager",
+        "kotlin",
+        "kotlin-android",
+        "material-design"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "file-manager",
+      "name": "File Manager",
+      "fullName": "FossifyOrg/File-Manager",
+      "category": "system",
+      "description": "Easy app for managing your files without ads, respecting your privacy & security",
+      "stars": 1900,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://www.fossify.org/apps/file-manager/",
+      "repo": "https://github.com/FossifyOrg/File-Manager",
+      "topics": [
+        "android",
+        "file-manager",
+        "foss",
+        "kotlin",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    }
+  ],
+  "beautify": [
+    {
+      "id": "lawnchair",
+      "name": "Lawnchair",
+      "fullName": "LawnchairLauncher/lawnchair",
+      "category": "beautify",
+      "description": "No clever tagline needed.",
+      "stars": 14036,
+      "license": "见仓库",
+      "pushedAt": "2026-11-27",
+      "homepage": "https://lawnchair.app",
+      "repo": "https://github.com/LawnchairLauncher/lawnchair",
+      "topics": [
+        "android",
+        "app",
+        "hacktoberfest",
+        "java",
+        "kotlin",
+        "launcher",
+        "launcher3"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "aerial-tv",
+      "name": "Aerial Tv",
+      "fullName": "pengchujin/aerial-tv",
+      "category": "beautify",
+      "description": "给国产电视的一块干净桌面：参照 tvOS 设计的开源 Android TV 桌面，没有广告，开机自动接管。A tvOS-style launcher for Xiaomi, TCL and other China-market TVs.",
+      "stars": 13500,
+      "license": "MIT",
+      "pushedAt": "2026-11-27",
+      "homepage": "https://aerial.qust.me",
+      "repo": "https://github.com/pengchujin/aerial-tv",
+      "topics": [],
+      "language": "Kotlin"
+    },
+    {
+      "id": "krita",
+      "name": "Krita",
+      "fullName": "KDE/krita",
+      "category": "beautify",
+      "description": "Krita is a free and open source cross-platform application that offers an end-to-end solution for creating digital art files from scratch built on the KDE and Q",
+      "stars": 10827,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://invent.kde.org/graphics/krita",
+      "repo": "https://github.com/KDE/krita",
+      "topics": [],
+      "language": "C++"
+    },
+    {
+      "id": "muzei",
+      "name": "Muzei",
+      "fullName": "muzei/muzei",
+      "category": "beautify",
+      "description": "Muzei Live Wallpaper for Android",
+      "stars": 4973,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "http://muzei.co",
+      "repo": "https://github.com/muzei/muzei",
+      "topics": [],
+      "language": "Kotlin"
+    },
+    {
+      "id": "olauncher",
+      "name": "Olauncher",
+      "fullName": "tanujnotes/Olauncher",
+      "category": "beautify",
+      "description": "Minimal AF Launcher for Android. Reduce your screen time. Daily wallpapers.",
+      "stars": 4011,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-26",
+      "homepage": "https://play.google.com/store/apps/details?id=app.olauncher",
+      "repo": "https://github.com/tanujnotes/Olauncher",
+      "topics": [
+        "android",
+        "android-launcher",
+        "digital-wellbeing",
+        "gplv3",
+        "kotlin",
+        "launcher",
+        "minimal",
+        "mvvm"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "launcher",
+      "name": "Launcher",
+      "fullName": "FossifyOrg/Launcher",
+      "category": "beautify",
+      "description": "A practical and customizable launcher for launching your favorite apps easily.",
+      "stars": 737,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-24",
+      "homepage": "https://www.fossify.org",
+      "repo": "https://github.com/FossifyOrg/Launcher",
+      "topics": [
+        "android",
+        "foss",
+        "kotlin",
+        "launcher",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    }
+  ],
+  "remote": [
+    {
+      "id": "scrcpy",
+      "name": "Scrcpy",
+      "fullName": "Genymobile/scrcpy",
+      "category": "remote",
+      "description": "Display and control your Android device",
+      "stars": 155991,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-26",
+      "homepage": "",
+      "repo": "https://github.com/Genymobile/scrcpy",
+      "topics": [
+        "android",
+        "c",
+        "ffmpeg",
+        "genyteam-system",
+        "libav",
+        "mirroring",
+        "recording",
+        "screen"
+      ],
+      "language": "C"
+    },
+    {
+      "id": "rustdesk",
+      "name": "Rustdesk",
+      "fullName": "rustdesk/rustdesk",
+      "category": "remote",
+      "description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
+      "stars": 131900,
+      "license": "AGPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://rustdesk.com",
+      "repo": "https://github.com/rustdesk/rustdesk",
+      "topics": [
+        "android",
+        "anydesk",
+        "dart",
+        "flatpak",
+        "flutter",
+        "flutter-apps",
+        "ios",
+        "linux"
+      ],
+      "language": "Rust"
+    },
+    {
+      "id": "localsend",
+      "name": "Localsend",
+      "fullName": "localsend/localsend",
+      "category": "remote",
+      "description": "An open-source cross-platform alternative to AirDrop",
+      "stars": 101255,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-24",
+      "homepage": "https://localsend.org",
+      "repo": "https://github.com/localsend/localsend",
+      "topics": [
+        "dart",
+        "file-sharing",
+        "flutter",
+        "flutter-apps"
+      ],
+      "language": "Dart"
+    },
+    {
+      "id": "termux-app",
+      "name": "Termux App",
+      "fullName": "termux/termux-app",
+      "category": "remote",
+      "description": "Termux - a terminal emulator application for Android OS extendible by variety of packages.",
+      "stars": 65897,
+      "license": "见仓库",
+      "pushedAt": "2026-11-05",
+      "homepage": "https://f-droid.org/en/packages/com.termux",
+      "repo": "https://github.com/termux/termux-app",
+      "topics": [
+        "android",
+        "hacktoberfest",
+        "linux",
+        "terminal",
+        "termux"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "fullName": "tailscale/tailscale",
+      "category": "remote",
+      "description": "The easiest, most secure way to use WireGuard and 2FA.",
+      "stars": 39779,
+      "license": "BSD-3-Clause",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://tailscale.com",
+      "repo": "https://github.com/tailscale/tailscale",
+      "topics": [
+        "2fa",
+        "oauth",
+        "sso",
+        "tailscale",
+        "vpn",
+        "wireguard"
+      ],
+      "language": "Go"
+    },
+    {
+      "id": "connectbot",
+      "name": "Connectbot",
+      "fullName": "connectbot/connectbot",
+      "category": "remote",
+      "description": "ConnectBot is the first SSH client for Android.",
+      "stars": 3627,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://connectbot.org",
+      "repo": "https://github.com/connectbot/connectbot",
+      "topics": [
+        "android",
+        "connectbot",
+        "java",
+        "ssh",
+        "ssh-client",
+        "ssh2"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "kdeconnect-android",
+      "name": "Kdeconnect Android",
+      "fullName": "KDE/kdeconnect-android",
+      "category": "remote",
+      "description": "Native Android port of the KDE Connect Qt app",
+      "stars": 1533,
+      "license": "GPL-2.0",
+      "pushedAt": "2026-11-27",
+      "homepage": "https://invent.kde.org/network/kdeconnect-android",
+      "repo": "https://github.com/KDE/kdeconnect-android",
+      "topics": [],
+      "language": "Kotlin"
+    }
+  ],
+  "office": [
+    {
+      "id": "joplin",
+      "name": "Joplin",
+      "fullName": "laurent22/joplin",
+      "category": "office",
+      "description": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.",
+      "stars": 57390,
+      "license": "见仓库",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://joplinapp.org",
+      "repo": "https://github.com/laurent22/joplin",
+      "topics": [
+        "android",
+        "dropbox",
+        "electron",
+        "enex-files",
+        "evernote",
+        "javascript",
+        "joplin",
+        "nextcloud"
+      ],
+      "language": "TypeScript"
+    },
+    {
+      "id": "notesnook",
+      "name": "Notesnook",
+      "fullName": "streetwriters/notesnook",
+      "category": "office",
+      "description": "A fully open source & end-to-end encrypted note taking alternative to Evernote.",
+      "stars": 14980,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-27",
+      "homepage": "https://notesnook.com/",
+      "repo": "https://github.com/streetwriters/notesnook",
+      "topics": [
+        "asp-net-core",
+        "dotnet-core",
+        "electron",
+        "foss",
+        "hacktoberfest",
+        "note-managment",
+        "note-taking",
+        "note-taking-app"
+      ],
+      "language": "TypeScript"
+    },
+    {
+      "id": "anki-android",
+      "name": "Anki Android",
+      "fullName": "ankidroid/Anki-Android",
+      "category": "office",
+      "description": "AnkiDroid: Anki flashcards on Android. Your secret trick to achieve superhuman information retention.",
+      "stars": 12356,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-27",
+      "homepage": "",
+      "repo": "https://github.com/ankidroid/Anki-Android",
+      "topics": [
+        "android",
+        "anki",
+        "ankidroid",
+        "education",
+        "flashcards",
+        "kotlin",
+        "learning",
+        "srs"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "markor",
+      "name": "Markor",
+      "fullName": "gsantner/markor",
+      "category": "office",
+      "description": "Text editor - Notes, ToDo & Filemanager (for Android) - Markdown, todo.txt, plaintext, math, ..",
+      "stars": 6490,
+      "license": "见仓库",
+      "pushedAt": "2026-11-18",
+      "homepage": "https://github.com/gsantner/markor/discussions/2269",
+      "repo": "https://github.com/gsantner/markor",
+      "topics": [
+        "android-app",
+        "asciidoc",
+        "clipboard",
+        "csv-reader",
+        "editor",
+        "education",
+        "filemanager",
+        "markdown"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "tasks",
+      "name": "Tasks",
+      "fullName": "tasks/tasks",
+      "category": "office",
+      "description": "Bringing Astrid Tasks back from the dead",
+      "stars": 5816,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "http://tasks.org",
+      "repo": "https://github.com/tasks/tasks",
+      "topics": [
+        "android",
+        "compose-multiplatform",
+        "productivity"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "fullName": "nextcloud/android",
+      "category": "office",
+      "description": "📱 Nextcloud Android app",
+      "stars": 5742,
+      "license": "GPL-2.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://github.com/nextcloud/android?tab=readme-ov-file#nextcloud-android-app-iphone",
+      "repo": "https://github.com/nextcloud/android",
+      "topics": [
+        "android",
+        "hacktoberfest",
+        "java",
+        "kotlin",
+        "mobile",
+        "mobile-app",
+        "nextcloud",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "orgzly-android",
+      "name": "Orgzly Android",
+      "fullName": "orgzly/orgzly-android",
+      "category": "office",
+      "description": "Outliner for taking notes and managing to-do lists",
+      "stars": 2818,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-01-29",
+      "homepage": "https://www.orgzly.com",
+      "repo": "https://github.com/orgzly/orgzly-android",
+      "topics": [
+        "android",
+        "mobile",
+        "notes",
+        "org-mode",
+        "orgzly",
+        "outliner",
+        "productivity",
+        "tasks"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "fullName": "FossifyOrg/Calendar",
+      "category": "office",
+      "description": "A simple calendar with events, customizable widgets and no ads.",
+      "stars": 2303,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://www.fossify.org",
+      "repo": "https://github.com/FossifyOrg/Calendar",
+      "topics": [
+        "android",
+        "calendar",
+        "foss",
+        "kotlin",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "contacts",
+      "name": "Contacts",
+      "fullName": "FossifyOrg/Contacts",
+      "category": "office",
+      "description": "Easy and quick contact management with no ads, handles groups and favorites too.",
+      "stars": 961,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-24",
+      "homepage": "https://www.fossify.org",
+      "repo": "https://github.com/FossifyOrg/Contacts",
+      "topics": [
+        "android",
+        "contacts",
+        "foss",
+        "kotlin",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "fullName": "FossifyOrg/Clock",
+      "category": "office",
+      "description": "Combination of a beautiful clock with widget, alarm, stopwatch & timer, no ads",
+      "stars": 735,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-24",
+      "homepage": "https://www.fossify.org",
+      "repo": "https://github.com/FossifyOrg/Clock",
+      "topics": [
+        "android",
+        "clock",
+        "foss",
+        "kotlin",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "fullName": "FossifyOrg/Notes",
+      "category": "office",
+      "description": "A simple text field for adding quick notes without ads.",
+      "stars": 524,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-24",
+      "homepage": "https://www.fossify.org",
+      "repo": "https://github.com/FossifyOrg/Notes",
+      "topics": [
+        "android",
+        "foss",
+        "kotlin",
+        "notes",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    }
+  ],
+  "media": [
+    {
+      "id": "newpipe",
+      "name": "NewPipe",
+      "fullName": "TeamNewPipe/NewPipe",
+      "category": "media",
+      "description": "A libre lightweight streaming front-end for Android.",
+      "stars": 40997,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-27",
+      "homepage": "https://newpipe.net",
+      "repo": "https://github.com/TeamNewPipe/NewPipe",
+      "topics": [
+        "4k",
+        "android",
+        "bandcamp",
+        "download-videos",
+        "newpipe",
+        "peertube",
+        "soundcloud",
+        "translation"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "seal",
+      "name": "Seal",
+      "fullName": "JunkFood02/Seal",
+      "category": "media",
+      "description": "🦭 Video/Audio Downloader for Android, based on yt-dlp",
+      "stars": 31117,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-25",
+      "homepage": "",
+      "repo": "https://github.com/JunkFood02/Seal",
+      "topics": [
+        "android",
+        "f-droid",
+        "jetpack-compose",
+        "kotlin",
+        "material-design",
+        "youtube-dl",
+        "youtube-downloader",
+        "yt-dlp"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "mihon",
+      "name": "Mihon",
+      "fullName": "mihonapp/mihon",
+      "category": "media",
+      "description": "Free and open source manga reader for Android",
+      "stars": 25721,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-22",
+      "homepage": "",
+      "repo": "https://github.com/mihonapp/mihon",
+      "topics": [
+        "android",
+        "kotlin",
+        "manga",
+        "manga-downloader",
+        "manga-reader",
+        "mangadownloader",
+        "mangareader",
+        "tachiyomi"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "xbmc",
+      "name": "Xbmc",
+      "fullName": "xbmc/xbmc",
+      "category": "media",
+      "description": "Kodi is an award-winning free and open source home theater/media center software and entertainment hub for digital media. With its beautiful interface and power",
+      "stars": 21559,
+      "license": "见仓库",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://kodi.tv/",
+      "repo": "https://github.com/xbmc/xbmc",
+      "topics": [
+        "android",
+        "c-plus-plus",
+        "entertainment-hub",
+        "hacktoberfest",
+        "home-theater",
+        "ios",
+        "kodi",
+        "linux"
+      ],
+      "language": "C++"
+    },
+    {
+      "id": "krita",
+      "name": "Krita",
+      "fullName": "KDE/krita",
+      "category": "media",
+      "description": "Krita is a free and open source cross-platform application that offers an end-to-end solution for creating digital art files from scratch built on the KDE and Q",
+      "stars": 10827,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://invent.kde.org/graphics/krita",
+      "repo": "https://github.com/KDE/krita",
+      "topics": [],
+      "language": "C++"
+    },
+    {
+      "id": "antennapod",
+      "name": "AntennaPod",
+      "fullName": "AntennaPod/AntennaPod",
+      "category": "media",
+      "description": "A podcast manager for Android",
+      "stars": 8372,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://antennapod.org",
+      "repo": "https://github.com/AntennaPod/AntennaPod",
+      "topics": [
+        "android",
+        "apps",
+        "podcast-manager",
+        "podcasting20"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "vlc-android",
+      "name": "Vlc Android",
+      "fullName": "videolan/vlc-android",
+      "category": "media",
+      "description": "  VLC for Android, Android TV and ChromeOS",
+      "stars": 4184,
+      "license": "GPL-2.0",
+      "pushedAt": "2026-11-26",
+      "homepage": "",
+      "repo": "https://github.com/videolan/vlc-android",
+      "topics": [
+        "android",
+        "libvlc",
+        "multimedia",
+        "player",
+        "videolan",
+        "vlc"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery",
+      "fullName": "FossifyOrg/Gallery",
+      "category": "media",
+      "description": "Browse your memories without any interruptions with this photo and video gallery",
+      "stars": 3961,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://www.fossify.org",
+      "repo": "https://github.com/FossifyOrg/Gallery",
+      "topics": [
+        "android",
+        "foss",
+        "gallery",
+        "kotlin",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "mpv-android",
+      "name": "Mpv Android",
+      "fullName": "mpv-android/mpv-android",
+      "category": "media",
+      "description": "Video player for Android based on libmpv ↦ #mpv-android @ irc.libera.chat",
+      "stars": 3736,
+      "license": "MIT",
+      "pushedAt": "2026-11-24",
+      "homepage": "",
+      "repo": "https://github.com/mpv-android/mpv-android",
+      "topics": [
+        "android-app",
+        "audio",
+        "mpv",
+        "multimedia",
+        "video",
+        "video-player"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "jellyfin-android",
+      "name": "Jellyfin Android",
+      "fullName": "jellyfin/jellyfin-android",
+      "category": "media",
+      "description": "Android Client for Jellyfin",
+      "stars": 2887,
+      "license": "GPL-2.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://jellyfin.org",
+      "repo": "https://github.com/jellyfin/jellyfin-android",
+      "topics": [
+        "android",
+        "java",
+        "jellyfin",
+        "kotlin"
+      ],
+      "language": "Kotlin"
+    }
+  ],
+  "network": [
+    {
+      "id": "newpipe",
+      "name": "NewPipe",
+      "fullName": "TeamNewPipe/NewPipe",
+      "category": "network",
+      "description": "A libre lightweight streaming front-end for Android.",
+      "stars": 40997,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-27",
+      "homepage": "https://newpipe.net",
+      "repo": "https://github.com/TeamNewPipe/NewPipe",
+      "topics": [
+        "4k",
+        "android",
+        "bandcamp",
+        "download-videos",
+        "newpipe",
+        "peertube",
+        "soundcloud",
+        "translation"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "fullName": "tailscale/tailscale",
+      "category": "network",
+      "description": "The easiest, most secure way to use WireGuard and 2FA.",
+      "stars": 39779,
+      "license": "BSD-3-Clause",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://tailscale.com",
+      "repo": "https://github.com/tailscale/tailscale",
+      "topics": [
+        "2fa",
+        "oauth",
+        "sso",
+        "tailscale",
+        "vpn",
+        "wireguard"
+      ],
+      "language": "Go"
+    },
+    {
+      "id": "rethink-app",
+      "name": "Rethink App",
+      "fullName": "celzero/rethink-app",
+      "category": "network",
+      "description": "DNS over HTTPS / DNS over Tor / DNSCrypt client, WireGuard proxifier, firewall, and connection tracker for Android.",
+      "stars": 5998,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://rethinkfirewall.com/",
+      "repo": "https://github.com/celzero/rethink-app",
+      "topics": [
+        "android",
+        "android-app",
+        "android-application",
+        "android-firewall",
+        "anti-censorship",
+        "anti-surveillance",
+        "censorship-circumvention",
+        "censorship-resistance"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "fullName": "nextcloud/android",
+      "category": "network",
+      "description": "📱 Nextcloud Android app",
+      "stars": 5742,
+      "license": "GPL-2.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://github.com/nextcloud/android?tab=readme-ov-file#nextcloud-android-app-iphone",
+      "repo": "https://github.com/nextcloud/android",
+      "topics": [
+        "android",
+        "hacktoberfest",
+        "java",
+        "kotlin",
+        "mobile",
+        "mobile-app",
+        "nextcloud",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "fullName": "duckduckgo/Android",
+      "category": "network",
+      "description": "DuckDuckGo Android App",
+      "stars": 4923,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android",
+      "repo": "https://github.com/duckduckgo/Android",
+      "topics": [
+        "android",
+        "duckduckgo",
+        "duckduckgo-android",
+        "hacktoberfest",
+        "translations"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "orbot-android",
+      "name": "Orbot Android",
+      "fullName": "guardianproject/orbot-android",
+      "category": "network",
+      "description": "The Github home of Orbot: Tor on Android (Also available on gitlab!)",
+      "stars": 3739,
+      "license": "见仓库",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://gitlab.com/guardianproject/orbot",
+      "repo": "https://github.com/guardianproject/orbot-android",
+      "topics": [
+        "anonymity",
+        "anticensorship",
+        "censorship-circumvention",
+        "security",
+        "tor"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "connectbot",
+      "name": "Connectbot",
+      "fullName": "connectbot/connectbot",
+      "category": "network",
+      "description": "ConnectBot is the first SSH client for Android.",
+      "stars": 3627,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://connectbot.org",
+      "repo": "https://github.com/connectbot/connectbot",
+      "topics": [
+        "android",
+        "connectbot",
+        "java",
+        "ssh",
+        "ssh-client",
+        "ssh2"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "file-manager",
+      "name": "File Manager",
+      "fullName": "FossifyOrg/File-Manager",
+      "category": "network",
+      "description": "Easy app for managing your files without ads, respecting your privacy & security",
+      "stars": 1900,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://www.fossify.org/apps/file-manager/",
+      "repo": "https://github.com/FossifyOrg/File-Manager",
+      "topics": [
+        "android",
+        "file-manager",
+        "foss",
+        "kotlin",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    }
+  ],
+  "design": [
+    {
+      "id": "krita",
+      "name": "Krita",
+      "fullName": "KDE/krita",
+      "category": "design",
+      "description": "Krita is a free and open source cross-platform application that offers an end-to-end solution for creating digital art files from scratch built on the KDE and Q",
+      "stars": 10827,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://invent.kde.org/graphics/krita",
+      "repo": "https://github.com/KDE/krita",
+      "topics": [],
+      "language": "C++"
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery",
+      "fullName": "FossifyOrg/Gallery",
+      "category": "design",
+      "description": "Browse your memories without any interruptions with this photo and video gallery",
+      "stars": 3961,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://www.fossify.org",
+      "repo": "https://github.com/FossifyOrg/Gallery",
+      "topics": [
+        "android",
+        "foss",
+        "gallery",
+        "kotlin",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "simple-draw",
+      "name": "Simple Draw",
+      "fullName": "SimpleMobileTools/Simple-Draw",
+      "category": "design",
+      "description": "A canvas you can draw on with different colors.",
+      "stars": 533,
+      "license": "GPL-3.0",
+      "pushedAt": "2024-06-11",
+      "homepage": "https://www.simplemobiletools.com",
+      "repo": "https://github.com/SimpleMobileTools/Simple-Draw",
+      "topics": [
+        "android",
+        "canvas",
+        "draw",
+        "freedom",
+        "kotlin",
+        "opensource"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "paint",
+      "name": "Paint",
+      "fullName": "FossifyOrg/Paint",
+      "category": "design",
+      "description": "A canvas you can draw on with different colors.",
+      "stars": 330,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://www.fossify.org",
+      "repo": "https://github.com/FossifyOrg/Paint",
+      "topics": [
+        "android",
+        "draw",
+        "foss",
+        "kotlin",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    }
+  ],
+  "security": [
+    {
+      "id": "aegis",
+      "name": "Aegis",
+      "fullName": "beemdevelopment/Aegis",
+      "category": "security",
+      "description": "A free, secure and open source app for Android to manage your 2-step verification tokens.",
+      "stars": 13658,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-27",
+      "homepage": "https://getaegis.app",
+      "repo": "https://github.com/beemdevelopment/Aegis",
+      "topics": [
+        "2fa",
+        "android",
+        "authenticator",
+        "encryption",
+        "fingerprint",
+        "hotp",
+        "otp",
+        "secure"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "fullName": "bitwarden/android",
+      "category": "security",
+      "description": "Bitwarden mobile apps (Password Manager and Authenticator) for Android.",
+      "stars": 9706,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://bitwarden.com",
+      "repo": "https://github.com/bitwarden/android",
+      "topics": [
+        "android",
+        "bitwarden",
+        "compose",
+        "jetpack",
+        "kotlin"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "keepassdx",
+      "name": "KeePassDX",
+      "fullName": "Kunzisoft/KeePassDX",
+      "category": "security",
+      "description": "Lightweight vault and password manager for Android, KeePassDX allows editing encrypted data in a single file in KeePass format and fill in the forms in a secure",
+      "stars": 7772,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://www.keepassdx.com/",
+      "repo": "https://github.com/Kunzisoft/KeePassDX",
+      "topics": [
+        "android",
+        "android-application",
+        "autofill",
+        "credential-manager",
+        "fingerprint",
+        "keepass",
+        "keepass-dx",
+        "keepassdx"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "rethink-app",
+      "name": "Rethink App",
+      "fullName": "celzero/rethink-app",
+      "category": "security",
+      "description": "DNS over HTTPS / DNS over Tor / DNSCrypt client, WireGuard proxifier, firewall, and connection tracker for Android.",
+      "stars": 5998,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://rethinkfirewall.com/",
+      "repo": "https://github.com/celzero/rethink-app",
+      "topics": [
+        "android",
+        "android-app",
+        "android-application",
+        "android-firewall",
+        "anti-censorship",
+        "anti-surveillance",
+        "censorship-circumvention",
+        "censorship-resistance"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "island",
+      "name": "Island",
+      "fullName": "oasisfeng/island",
+      "category": "security",
+      "description": "Island for Android",
+      "stars": 4014,
+      "license": "Apache-2.0",
+      "pushedAt": "2025-04-24",
+      "homepage": "https://play.google.com/store/apps/details?id=com.oasisfeng.island",
+      "repo": "https://github.com/oasisfeng/island",
+      "topics": [
+        "android"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "orbot-android",
+      "name": "Orbot Android",
+      "fullName": "guardianproject/orbot-android",
+      "category": "security",
+      "description": "The Github home of Orbot: Tor on Android (Also available on gitlab!)",
+      "stars": 3739,
+      "license": "见仓库",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://gitlab.com/guardianproject/orbot",
+      "repo": "https://github.com/guardianproject/orbot-android",
+      "topics": [
+        "anonymity",
+        "anticensorship",
+        "censorship-circumvention",
+        "security",
+        "tor"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "contacts",
+      "name": "Contacts",
+      "fullName": "FossifyOrg/Contacts",
+      "category": "security",
+      "description": "Easy and quick contact management with no ads, handles groups and favorites too.",
+      "stars": 961,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-24",
+      "homepage": "https://www.fossify.org",
+      "repo": "https://github.com/FossifyOrg/Contacts",
+      "topics": [
+        "android",
+        "contacts",
+        "foss",
+        "kotlin",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "auditor",
+      "name": "Auditor",
+      "fullName": "GrapheneOS/Auditor",
+      "category": "security",
+      "description": "Hardware-based attestation and intrusion detection app for Android. It provides both local verification with another Android device via QR codes and optional sc",
+      "stars": 737,
+      "license": "MIT",
+      "pushedAt": "2026-11-25",
+      "homepage": "https://attestation.app/",
+      "repo": "https://github.com/GrapheneOS/Auditor",
+      "topics": [
+        "android",
+        "attestation",
+        "authenticity",
+        "cryptography",
+        "grapheneos",
+        "hsm",
+        "integrity",
+        "monitoring"
+      ],
+      "language": "Java"
+    }
+  ],
+  "social": [
+    {
+      "id": "signal-android",
+      "name": "Signal Android",
+      "fullName": "signalapp/Signal-Android",
+      "category": "social",
+      "description": "A private messenger for Android.",
+      "stars": 29712,
+      "license": "AGPL-3.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://signal.org",
+      "repo": "https://github.com/signalapp/Signal-Android",
+      "topics": [],
+      "language": "Kotlin"
+    },
+    {
+      "id": "element-android",
+      "name": "Element Android",
+      "fullName": "element-hq/element-android",
+      "category": "social",
+      "description": "A Matrix collaboration client for Android.",
+      "stars": 3744,
+      "license": "AGPL-3.0",
+      "pushedAt": "2026-11-26",
+      "homepage": "https://element.io/",
+      "repo": "https://github.com/element-hq/element-android",
+      "topics": [
+        "element-android",
+        "hacktoberfest",
+        "matrix"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "mastodon-android",
+      "name": "Mastodon Android",
+      "fullName": "mastodon/mastodon-android",
+      "category": "social",
+      "description": "Official Android app for Mastodon",
+      "stars": 2089,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://app.joinmastodon.org/android",
+      "repo": "https://github.com/mastodon/mastodon-android",
+      "topics": [
+        "android",
+        "mastodon"
+      ],
+      "language": "Java"
+    }
+  ],
+  "entertainment": [
+    {
+      "id": "newpipe",
+      "name": "NewPipe",
+      "fullName": "TeamNewPipe/NewPipe",
+      "category": "entertainment",
+      "description": "A libre lightweight streaming front-end for Android.",
+      "stars": 40997,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-27",
+      "homepage": "https://newpipe.net",
+      "repo": "https://github.com/TeamNewPipe/NewPipe",
+      "topics": [
+        "4k",
+        "android",
+        "bandcamp",
+        "download-videos",
+        "newpipe",
+        "peertube",
+        "soundcloud",
+        "translation"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "mihon",
+      "name": "Mihon",
+      "fullName": "mihonapp/mihon",
+      "category": "entertainment",
+      "description": "Free and open source manga reader for Android",
+      "stars": 25721,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-22",
+      "homepage": "",
+      "repo": "https://github.com/mihonapp/mihon",
+      "topics": [
+        "android",
+        "kotlin",
+        "manga",
+        "manga-downloader",
+        "manga-reader",
+        "mangadownloader",
+        "mangareader",
+        "tachiyomi"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "xbmc",
+      "name": "Xbmc",
+      "fullName": "xbmc/xbmc",
+      "category": "entertainment",
+      "description": "Kodi is an award-winning free and open source home theater/media center software and entertainment hub for digital media. With its beautiful interface and power",
+      "stars": 21559,
+      "license": "见仓库",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://kodi.tv/",
+      "repo": "https://github.com/xbmc/xbmc",
+      "topics": [
+        "android",
+        "c-plus-plus",
+        "entertainment-hub",
+        "hacktoberfest",
+        "home-theater",
+        "ios",
+        "kodi",
+        "linux"
+      ],
+      "language": "C++"
+    },
+    {
+      "id": "antennapod",
+      "name": "AntennaPod",
+      "fullName": "AntennaPod/AntennaPod",
+      "category": "entertainment",
+      "description": "A podcast manager for Android",
+      "stars": 8372,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://antennapod.org",
+      "repo": "https://github.com/AntennaPod/AntennaPod",
+      "topics": [
+        "android",
+        "apps",
+        "podcast-manager",
+        "podcasting20"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "vlc-android",
+      "name": "Vlc Android",
+      "fullName": "videolan/vlc-android",
+      "category": "entertainment",
+      "description": "  VLC for Android, Android TV and ChromeOS",
+      "stars": 4184,
+      "license": "GPL-2.0",
+      "pushedAt": "2026-11-26",
+      "homepage": "",
+      "repo": "https://github.com/videolan/vlc-android",
+      "topics": [
+        "android",
+        "libvlc",
+        "multimedia",
+        "player",
+        "videolan",
+        "vlc"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "mpv-android",
+      "name": "Mpv Android",
+      "fullName": "mpv-android/mpv-android",
+      "category": "entertainment",
+      "description": "Video player for Android based on libmpv ↦ #mpv-android @ irc.libera.chat",
+      "stars": 3736,
+      "license": "MIT",
+      "pushedAt": "2026-11-24",
+      "homepage": "",
+      "repo": "https://github.com/mpv-android/mpv-android",
+      "topics": [
+        "android-app",
+        "audio",
+        "mpv",
+        "multimedia",
+        "video",
+        "video-player"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "jellyfin-android",
+      "name": "Jellyfin Android",
+      "fullName": "jellyfin/jellyfin-android",
+      "category": "entertainment",
+      "description": "Android Client for Jellyfin",
+      "stars": 2887,
+      "license": "GPL-2.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://jellyfin.org",
+      "repo": "https://github.com/jellyfin/jellyfin-android",
+      "topics": [
+        "android",
+        "java",
+        "jellyfin",
+        "kotlin"
+      ],
+      "language": "Kotlin"
+    }
+  ],
+  "game": [
+    {
+      "id": "dolphin",
+      "name": "Dolphin",
+      "fullName": "dolphin-emu/dolphin",
+      "category": "game",
+      "description": "Dolphin is a GameCube / Wii emulator, allowing you to play games for these two platforms on PC with improvements.",
+      "stars": 15911,
+      "license": "见仓库",
+      "pushedAt": "2026-11-25",
+      "homepage": "https://dolphin-emu.org",
+      "repo": "https://github.com/dolphin-emu/dolphin",
+      "topics": [
+        "cpp",
+        "emulation",
+        "emulator",
+        "gamecube",
+        "wii"
+      ],
+      "language": "C++"
+    },
+    {
+      "id": "ppsspp",
+      "name": "Ppsspp",
+      "fullName": "hrydgard/ppsspp",
+      "category": "game",
+      "description": "A PSP emulator for Android, Windows, Mac, Linux and iOS, written in C++. Want to contribute? Join us on Discord at https://discord.gg/5NJB6dD or just send pull ",
+      "stars": 15015,
+      "license": "见仓库",
+      "pushedAt": "2026-11-27",
+      "homepage": "https://www.ppsspp.org",
+      "repo": "https://github.com/hrydgard/ppsspp",
+      "topics": [
+        "emulators",
+        "ppsspp",
+        "psp"
+      ],
+      "language": "C++"
+    },
+    {
+      "id": "retroarch",
+      "name": "RetroArch",
+      "fullName": "libretro/RetroArch",
+      "category": "game",
+      "description": "Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3.",
+      "stars": 14735,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "http://www.libretro.com",
+      "repo": "https://github.com/libretro/RetroArch",
+      "topics": [
+        "c",
+        "libretro",
+        "retroarch"
+      ],
+      "language": "C"
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery",
+      "fullName": "FossifyOrg/Gallery",
+      "category": "game",
+      "description": "Browse your memories without any interruptions with this photo and video gallery",
+      "stars": 3961,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-23",
+      "homepage": "https://www.fossify.org",
+      "repo": "https://github.com/FossifyOrg/Gallery",
+      "topics": [
+        "android",
+        "foss",
+        "gallery",
+        "kotlin",
+        "open-source"
+      ],
+      "language": "Kotlin"
+    }
+  ],
+  "ai": [
+    {
+      "id": "mika",
+      "name": "Mika",
+      "fullName": "wangzan101/Mika",
+      "category": "ai",
+      "description": "An on-device AI agent for Android that operates apps and the web to get things done for you.",
+      "stars": 10165,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://mikaphone.com",
+      "repo": "https://github.com/wangzan101/Mika",
+      "topics": [
+        "accessibility",
+        "ai-agent",
+        "android",
+        "automation",
+        "jetpack-compose",
+        "kotlin",
+        "llm",
+        "mobile-agent"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "operit",
+      "name": "Operit",
+      "fullName": "AAswordman/Operit",
+      "category": "ai",
+      "description": "The most powerful AI agent and AI chat software on Android/Operit是一款Android上能力最为强大、发展最久的AI Agent",
+      "stars": 9901,
+      "license": "LGPL-3.0",
+      "pushedAt": "2026-11-18",
+      "homepage": "https://operit.app",
+      "repo": "https://github.com/AAswordman/Operit",
+      "topics": [
+        "agent",
+        "ai",
+        "android",
+        "compose",
+        "kotlin",
+        "llama",
+        "llm",
+        "mnn"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "rikkahub",
+      "name": "Rikkahub",
+      "fullName": "rikkahub/rikkahub",
+      "category": "ai",
+      "description": "RikkaHub is an Android APP that supports for multiple LLM providers.",
+      "stars": 9267,
+      "license": "AGPL-3.0",
+      "pushedAt": "2026-11-27",
+      "homepage": "https://rikka-ai.com",
+      "repo": "https://github.com/rikkahub/rikkahub",
+      "topics": [
+        "agent",
+        "android",
+        "app",
+        "chatgpt",
+        "deepseek",
+        "gemini",
+        "jetpack-compose",
+        "llm-ui"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "local-dream",
+      "name": "Local Dream",
+      "fullName": "xororz/local-dream",
+      "category": "ai",
+      "description": "Run Stable Diffusion on Android Devices with Snapdragon NPU acceleration. Also supports CPU/GPU inference.",
+      "stars": 4175,
+      "license": "见仓库",
+      "pushedAt": "2026-11-22",
+      "homepage": "https://play.google.com/store/apps/details?id=io.github.xororz.localdream",
+      "repo": "https://github.com/xororz/local-dream",
+      "topics": [
+        "img2img",
+        "inpainting",
+        "stable-diffusion",
+        "stable-diffusion-android",
+        "txt2img"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "ogam",
+      "name": "OGAM",
+      "fullName": "off-grid-ai/OGAM",
+      "category": "ai",
+      "description": "The Swiss Army Knife of Offline AI. Chat, see, speak, and generate images on your phone or Mac — GGUF LLMs, vision, Whisper speech-to-text, Stable Diffusion, to",
+      "stars": 3647,
+      "license": "MIT",
+      "pushedAt": "2026-11-28",
+      "homepage": "x.com/getoffgridai",
+      "repo": "https://github.com/off-grid-ai/OGAM",
+      "topics": [
+        "android",
+        "edge-ai",
+        "gguf",
+        "ios",
+        "llama-cpp",
+        "local-ai",
+        "macos",
+        "mcp"
+      ],
+      "language": "TypeScript"
+    },
+    {
+      "id": "sdai-kmp",
+      "name": "SDAI KMP",
+      "fullName": "ShiftHackZ/SDAI-KMP",
+      "category": "ai",
+      "description": "Stable Diffusion AI client app for Android and iOS",
+      "stars": 1300,
+      "license": "AGPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://sdai.moroz.cc",
+      "repo": "https://github.com/ShiftHackZ/SDAI-KMP",
+      "topics": [
+        "ai",
+        "android",
+        "automatic1111",
+        "clean-architecture",
+        "compose",
+        "compose-ui",
+        "coroutines",
+        "foss"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "gpt-mobile",
+      "name": "Gpt Mobile",
+      "fullName": "Taewan-P/gpt_mobile",
+      "category": "ai",
+      "description": "Chat app for Android that supports answers from multiple LLMs at once. Bring your own API key AI client. Supports OpenAI, Anthropic, Google, and Ollama. Designe",
+      "stars": 1283,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-18",
+      "homepage": "",
+      "repo": "https://github.com/Taewan-P/gpt_mobile",
+      "topics": [
+        "android",
+        "anthropic",
+        "chatbots",
+        "chatgpt",
+        "claude",
+        "collaborate",
+        "compose",
+        "deepseek"
+      ],
+      "language": "Kotlin"
+    }
+  ],
+  "ai-plugin": [
+    {
+      "id": "termux-app",
+      "name": "Termux App",
+      "fullName": "termux/termux-app",
+      "category": "ai-plugin",
+      "description": "Termux - a terminal emulator application for Android OS extendible by variety of packages.",
+      "stars": 65897,
+      "license": "见仓库",
+      "pushedAt": "2026-11-05",
+      "homepage": "https://f-droid.org/en/packages/com.termux",
+      "repo": "https://github.com/termux/termux-app",
+      "topics": [
+        "android",
+        "hacktoberfest",
+        "linux",
+        "terminal",
+        "termux"
+      ],
+      "language": "Java"
+    },
+    {
+      "id": "shizuku",
+      "name": "Shizuku",
+      "fullName": "RikkaApps/Shizuku",
+      "category": "ai-plugin",
+      "description": "Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.",
+      "stars": 34941,
+      "license": "Apache-2.0",
+      "pushedAt": "2025-06-18",
+      "homepage": "",
+      "repo": "https://github.com/RikkaApps/Shizuku",
+      "topics": [],
+      "language": "Kotlin"
+    },
+    {
+      "id": "kelivo",
+      "name": "Kelivo",
+      "fullName": "Chevey339/kelivo",
+      "category": "ai-plugin",
+      "description": "A Flutter LLM Chat Client. Support Mobile & Desktop.",
+      "stars": 4816,
+      "license": "AGPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://kelivo.psycheas.top",
+      "repo": "https://github.com/Chevey339/kelivo",
+      "topics": [
+        "ai",
+        "android",
+        "chatbot",
+        "chatbox",
+        "flutter",
+        "flutter-apps",
+        "harmony",
+        "harmonyos"
+      ],
+      "language": "Dart"
+    },
+    {
+      "id": "nanomuse",
+      "name": "NanoMuse",
+      "fullName": "nano-muse/nanoMuse",
+      "category": "ai-plugin",
+      "description": "nanoMuse: an open-source personal agent for every device you own. One agent with a name and a look of its own that does things, keeps working while the app is c",
+      "stars": 3766,
+      "license": "GPL-3.0",
+      "pushedAt": "2026-11-28",
+      "homepage": "https://nanomuse.cn/",
+      "repo": "https://github.com/nano-muse/nanoMuse",
+      "topics": [
+        "agent-skills",
+        "ai-agent",
+        "android",
+        "computer-use",
+        "cross-device",
+        "desktop-app",
+        "gui-agent",
+        "ios"
+      ],
+      "language": "Kotlin"
+    },
+    {
+      "id": "dsh-android",
+      "name": "DSH Android",
+      "fullName": "jackwener/DSH-Android",
+      "category": "ai-plugin",
+      "description": "免 ROOT 免 Termux，一个 APK 在安卓手机上跑 DeepSeek Harness。引擎内嵌 App 进程 · 读屏操作 App · 改系统设置 · 定时/条件自动化 · 可选 Shizuku",
+      "stars": 1101,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-11-24",
+      "homepage": "",
+      "repo": "https://github.com/jackwener/DSH-Android",
+      "topics": [
+        "ai-agent",
+        "android",
+        "deepseek",
+        "deepseek-harness",
+        "llm",
+        "phone-agent",
+        "shizuku"
+      ],
+      "language": "Kotlin"
+    }
+  ]
+}

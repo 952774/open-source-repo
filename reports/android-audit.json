@@ -1,0 +1,1019 @@
+[
+  {
+    "full": "termux/termux-app",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "hacktoberfest",
+      "linux",
+      "terminal",
+      "termux"
+    ],
+    "lang": "Java",
+    "desc": "Termux - a terminal emulator application for Android OS extendible by "
+  },
+  {
+    "full": "LibChecker/LibChecker",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "f-droid",
+      "fdroid",
+      "kotlin"
+    ],
+    "lang": "Kotlin",
+    "desc": "An app to view libraries used in apps in your device."
+  },
+  {
+    "full": "gsantner/markor",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android-app",
+      "asciidoc",
+      "clipboard",
+      "csv-reader",
+      "editor",
+      "education"
+    ],
+    "lang": "Java",
+    "desc": "Text editor - Notes, ToDo & Filemanager (for Android) - Markdown, todo"
+  },
+  {
+    "full": "termux/termux-api",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "termux"
+    ],
+    "lang": "Java",
+    "desc": "Termux add-on app which exposes device functionality as API to command"
+  },
+  {
+    "full": "orgzly/orgzly-android",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "mobile",
+      "notes",
+      "org-mode",
+      "orgzly",
+      "outliner"
+    ],
+    "lang": "Kotlin",
+    "desc": "Outliner for taking notes and managing to-do lists"
+  },
+  {
+    "full": "Xed-Editor/Xed-Editor",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "android-app",
+      "android-application",
+      "code",
+      "code-editor",
+      "code-editor-mobile"
+    ],
+    "lang": "Kotlin",
+    "desc": "Advanced Text Editor for Android "
+  },
+  {
+    "full": "termux/termux-widget",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "termux"
+    ],
+    "lang": "Java",
+    "desc": "Termux add-on app which adds shortcuts to commands on the home screen."
+  },
+  {
+    "full": "topjohnwu/Magisk",
+    "isApp": true,
+    "signals": [
+      "desc",
+      "apk-release"
+    ],
+    "topics": [],
+    "lang": "Kotlin",
+    "desc": "The Magic Mask for Android"
+  },
+  {
+    "full": "RikkaApps/Shizuku",
+    "isApp": true,
+    "signals": [
+      "apk-release"
+    ],
+    "topics": [],
+    "lang": "Kotlin",
+    "desc": "Using system APIs directly with adb/root privileges from normal apps t"
+  },
+  {
+    "full": "tiann/KernelSU",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "kernel",
+      "kernelsu",
+      "root",
+      "su"
+    ],
+    "lang": "Kotlin",
+    "desc": "A Kernel based root solution for Android"
+  },
+  {
+    "full": "MuntashirAkon/AppManager",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "adb",
+      "android",
+      "apks",
+      "material-design",
+      "package-manager"
+    ],
+    "lang": "Java",
+    "desc": "A full-featured package manager and viewer for Android"
+  },
+  {
+    "full": "zhanghai/MaterialFiles",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "android-application",
+      "file-manager",
+      "kotlin",
+      "kotlin-android",
+      "material-design"
+    ],
+    "lang": "Kotlin",
+    "desc": "Material Design file manager for Android"
+  },
+  {
+    "full": "FossifyOrg/File-Manager",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "file-manager",
+      "foss",
+      "kotlin",
+      "open-source"
+    ],
+    "lang": "Kotlin",
+    "desc": "Easy app for managing your files without ads, respecting your privacy "
+  },
+  {
+    "full": "LawnchairLauncher/lawnchair",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release",
+      "manifest-root"
+    ],
+    "topics": [
+      "android",
+      "app",
+      "hacktoberfest",
+      "java",
+      "kotlin",
+      "launcher"
+    ],
+    "lang": "Java",
+    "desc": "No clever tagline needed."
+  },
+  {
+    "full": "pengchujin/aerial-tv",
+    "isApp": true,
+    "signals": [
+      "desc",
+      "apk-release"
+    ],
+    "topics": [],
+    "lang": "Kotlin",
+    "desc": "给国产电视的一块干净桌面：参照 tvOS 设计的开源 Android TV 桌面，没有广告，开机自动接管。A tvOS-style laun"
+  },
+  {
+    "full": "KDE/krita",
+    "isApp": false,
+    "signals": [],
+    "topics": [],
+    "lang": "C++",
+    "desc": "Krita is a free and open source cross-platform application that offers"
+  },
+  {
+    "full": "muzei/muzei",
+    "isApp": false,
+    "signals": [
+      "desc"
+    ],
+    "topics": [],
+    "lang": "Kotlin",
+    "desc": "Muzei Live Wallpaper for Android"
+  },
+  {
+    "full": "tanujnotes/Olauncher",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "android-launcher",
+      "digital-wellbeing",
+      "gplv3",
+      "kotlin",
+      "launcher"
+    ],
+    "lang": "Kotlin",
+    "desc": "Minimal AF Launcher for Android. Reduce your screen time. Daily wallpa"
+  },
+  {
+    "full": "FossifyOrg/Launcher",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "foss",
+      "kotlin",
+      "launcher",
+      "open-source"
+    ],
+    "lang": "Kotlin",
+    "desc": "A practical and customizable launcher for launching your favorite apps"
+  },
+  {
+    "full": "Genymobile/scrcpy",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc"
+    ],
+    "topics": [
+      "android",
+      "c",
+      "ffmpeg",
+      "genyteam-system",
+      "libav",
+      "mirroring"
+    ],
+    "lang": "C",
+    "desc": "Display and control your Android device"
+  },
+  {
+    "full": "rustdesk/rustdesk",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "anydesk",
+      "dart",
+      "flatpak",
+      "flutter",
+      "flutter-apps"
+    ],
+    "lang": "Rust",
+    "desc": "An open-source remote desktop application designed for self-hosting, a"
+  },
+  {
+    "full": "localsend/localsend",
+    "isApp": true,
+    "signals": [
+      "apk-release"
+    ],
+    "topics": [
+      "dart",
+      "file-sharing",
+      "flutter",
+      "flutter-apps"
+    ],
+    "lang": "Dart",
+    "desc": "An open-source cross-platform alternative to AirDrop"
+  },
+  {
+    "full": "tailscale/tailscale",
+    "isApp": false,
+    "signals": [],
+    "topics": [
+      "2fa",
+      "oauth",
+      "sso",
+      "tailscale",
+      "vpn",
+      "wireguard"
+    ],
+    "lang": "Go",
+    "desc": "The easiest, most secure way to use WireGuard and 2FA."
+  },
+  {
+    "full": "connectbot/connectbot",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "connectbot",
+      "java",
+      "ssh",
+      "ssh-client",
+      "ssh2"
+    ],
+    "lang": "Kotlin",
+    "desc": "ConnectBot is the first SSH client for Android."
+  },
+  {
+    "full": "KDE/kdeconnect-android",
+    "isApp": false,
+    "signals": [
+      "desc"
+    ],
+    "topics": [],
+    "lang": "Kotlin",
+    "desc": "Native Android port of the KDE Connect Qt app"
+  },
+  {
+    "full": "laurent22/joplin",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc"
+    ],
+    "topics": [
+      "android",
+      "dropbox",
+      "electron",
+      "enex-files",
+      "evernote",
+      "javascript"
+    ],
+    "lang": "TypeScript",
+    "desc": "Joplin - the privacy-focused note taking app with sync capabilities fo"
+  },
+  {
+    "full": "streetwriters/notesnook",
+    "isApp": true,
+    "signals": [
+      "apk-release"
+    ],
+    "topics": [
+      "asp-net-core",
+      "dotnet-core",
+      "electron",
+      "foss",
+      "hacktoberfest",
+      "note-managment"
+    ],
+    "lang": "TypeScript",
+    "desc": "A fully open source & end-to-end encrypted note taking alternative to "
+  },
+  {
+    "full": "ankidroid/Anki-Android",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "anki",
+      "ankidroid",
+      "education",
+      "flashcards",
+      "kotlin"
+    ],
+    "lang": "Kotlin",
+    "desc": "AnkiDroid: Anki flashcards on Android. Your secret trick to achieve su"
+  },
+  {
+    "full": "tasks/tasks",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "compose-multiplatform",
+      "productivity"
+    ],
+    "lang": "Kotlin",
+    "desc": "Bringing Astrid Tasks back from the dead"
+  },
+  {
+    "full": "nextcloud/android",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "hacktoberfest",
+      "java",
+      "kotlin",
+      "mobile",
+      "mobile-app"
+    ],
+    "lang": "Kotlin",
+    "desc": "📱 Nextcloud Android app"
+  },
+  {
+    "full": "FossifyOrg/Calendar",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "calendar",
+      "foss",
+      "kotlin",
+      "open-source"
+    ],
+    "lang": "Kotlin",
+    "desc": "A simple calendar with events, customizable widgets and no ads."
+  },
+  {
+    "full": "FossifyOrg/Contacts",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "contacts",
+      "foss",
+      "kotlin",
+      "open-source"
+    ],
+    "lang": "Kotlin",
+    "desc": "Easy and quick contact management with no ads, handles groups and favo"
+  },
+  {
+    "full": "FossifyOrg/Clock",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "clock",
+      "foss",
+      "kotlin",
+      "open-source"
+    ],
+    "lang": "Kotlin",
+    "desc": "Combination of a beautiful clock with widget, alarm, stopwatch & timer"
+  },
+  {
+    "full": "FossifyOrg/Notes",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "foss",
+      "kotlin",
+      "notes",
+      "open-source"
+    ],
+    "lang": "Kotlin",
+    "desc": "A simple text field for adding quick notes without ads."
+  },
+  {
+    "full": "TeamNewPipe/NewPipe",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "4k",
+      "android",
+      "bandcamp",
+      "download-videos",
+      "newpipe",
+      "peertube"
+    ],
+    "lang": "Java",
+    "desc": "A libre lightweight streaming front-end for Android."
+  },
+  {
+    "full": "JunkFood02/Seal",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "f-droid",
+      "jetpack-compose",
+      "kotlin",
+      "material-design",
+      "youtube-dl"
+    ],
+    "lang": "Kotlin",
+    "desc": "🦭 Video/Audio Downloader for Android, based on yt-dlp"
+  },
+  {
+    "full": "mihonapp/mihon",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "kotlin",
+      "manga",
+      "manga-downloader",
+      "manga-reader",
+      "mangadownloader"
+    ],
+    "lang": "Kotlin",
+    "desc": "Free and open source manga reader for Android"
+  },
+  {
+    "full": "xbmc/xbmc",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc"
+    ],
+    "topics": [
+      "android",
+      "c-plus-plus",
+      "entertainment-hub",
+      "hacktoberfest",
+      "home-theater",
+      "ios"
+    ],
+    "lang": "C++",
+    "desc": "Kodi is an award-winning free and open source home theater/media cente"
+  },
+  {
+    "full": "AntennaPod/AntennaPod",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc"
+    ],
+    "topics": [
+      "android",
+      "apps",
+      "podcast-manager",
+      "podcasting20"
+    ],
+    "lang": "Java",
+    "desc": "A podcast manager for Android"
+  },
+  {
+    "full": "videolan/vlc-android",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc"
+    ],
+    "topics": [
+      "android",
+      "libvlc",
+      "multimedia",
+      "player",
+      "videolan",
+      "vlc"
+    ],
+    "lang": "Kotlin",
+    "desc": "  VLC for Android, Android TV and ChromeOS"
+  },
+  {
+    "full": "FossifyOrg/Gallery",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "foss",
+      "gallery",
+      "kotlin",
+      "open-source"
+    ],
+    "lang": "Kotlin",
+    "desc": "Browse your memories without any interruptions with this photo and vid"
+  },
+  {
+    "full": "mpv-android/mpv-android",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android-app",
+      "audio",
+      "mpv",
+      "multimedia",
+      "video",
+      "video-player"
+    ],
+    "lang": "Kotlin",
+    "desc": "Video player for Android based on libmpv ↦ #mpv-android @ irc.libera.c"
+  },
+  {
+    "full": "jellyfin/jellyfin-android",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "java",
+      "jellyfin",
+      "kotlin"
+    ],
+    "lang": "Kotlin",
+    "desc": "Android Client for Jellyfin"
+  },
+  {
+    "full": "celzero/rethink-app",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "android-app",
+      "android-application",
+      "android-firewall",
+      "anti-censorship",
+      "anti-surveillance"
+    ],
+    "lang": "Kotlin",
+    "desc": "DNS over HTTPS / DNS over Tor / DNSCrypt client, WireGuard proxifier, "
+  },
+  {
+    "full": "duckduckgo/Android",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "duckduckgo",
+      "duckduckgo-android",
+      "hacktoberfest",
+      "translations"
+    ],
+    "lang": "Kotlin",
+    "desc": "DuckDuckGo Android App"
+  },
+  {
+    "full": "guardianproject/orbot-android",
+    "isApp": true,
+    "signals": [
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "anonymity",
+      "anticensorship",
+      "censorship-circumvention",
+      "security",
+      "tor"
+    ],
+    "lang": "Kotlin",
+    "desc": "The Github home of Orbot: Tor on Android (Also available on gitlab!)"
+  },
+  {
+    "full": "SimpleMobileTools/Simple-Draw",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "canvas",
+      "draw",
+      "freedom",
+      "kotlin",
+      "opensource"
+    ],
+    "lang": "Kotlin",
+    "desc": "A canvas you can draw on with different colors."
+  },
+  {
+    "full": "FossifyOrg/Paint",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "draw",
+      "foss",
+      "kotlin",
+      "open-source"
+    ],
+    "lang": "Kotlin",
+    "desc": "A canvas you can draw on with different colors."
+  },
+  {
+    "full": "bitwarden/clients",
+    "isApp": false,
+    "signals": [],
+    "topics": [
+      "angular",
+      "bitwarden",
+      "browser-extension",
+      "chrome",
+      "cli",
+      "desktop"
+    ],
+    "lang": "TypeScript",
+    "desc": "Bitwarden client apps (web, browser extension, desktop, and cli)."
+  },
+  {
+    "full": "beemdevelopment/Aegis",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "2fa",
+      "android",
+      "authenticator",
+      "encryption",
+      "fingerprint",
+      "hotp"
+    ],
+    "lang": "Java",
+    "desc": "A free, secure and open source app for Android to manage your 2-step v"
+  },
+  {
+    "full": "Kunzisoft/KeePassDX",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "android-application",
+      "autofill",
+      "credential-manager",
+      "fingerprint",
+      "keepass"
+    ],
+    "lang": "Kotlin",
+    "desc": "Lightweight vault and password manager for Android, KeePassDX allows e"
+  },
+  {
+    "full": "oasisfeng/island",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android"
+    ],
+    "lang": "Java",
+    "desc": "Island for Android"
+  },
+  {
+    "full": "GrapheneOS/Auditor",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "attestation",
+      "authenticity",
+      "cryptography",
+      "grapheneos",
+      "hsm"
+    ],
+    "lang": "Java",
+    "desc": "Hardware-based attestation and intrusion detection app for Android. It"
+  },
+  {
+    "full": "signalapp/Signal-Android",
+    "isApp": true,
+    "signals": [
+      "desc",
+      "apk-release"
+    ],
+    "topics": [],
+    "lang": "Kotlin",
+    "desc": "A private messenger for Android."
+  },
+  {
+    "full": "element-hq/element-android",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "element-android",
+      "hacktoberfest",
+      "matrix"
+    ],
+    "lang": "Kotlin",
+    "desc": "A Matrix collaboration client for Android."
+  },
+  {
+    "full": "mastodon/mastodon-android",
+    "isApp": true,
+    "signals": [
+      "topics",
+      "desc",
+      "apk-release"
+    ],
+    "topics": [
+      "android",
+      "mastodon"
+    ],
+    "lang": "Java",
+    "desc": "Official Android app for Mastodon"
+  },
+  {
+    "full": "MaaAssistantArknights/MaaAssistantArknights",
+    "isApp": false,
+    "signals": [],
+    "topics": [
+      "arknights",
+      "computer-vision",
+      "maa"
+    ],
+    "lang": "C++",
+    "desc": "《明日方舟》小助手，全日常一键长草！| A one-click tool for the daily tasks of Arknights,"
+  },
+  {
+    "full": "dolphin-emu/dolphin",
+    "isApp": false,
+    "signals": [],
+    "topics": [
+      "cpp",
+      "emulation",
+      "emulator",
+      "gamecube",
+      "wii"
+    ],
+    "lang": "C++",
+    "desc": "Dolphin is a GameCube / Wii emulator, allowing you to play games for t"
+  },
+  {
+    "full": "hrydgard/ppsspp",
+    "isApp": false,
+    "signals": [
+      "desc"
+    ],
+    "topics": [
+      "emulators",
+      "ppsspp",
+      "psp"
+    ],
+    "lang": "C++",
+    "desc": "A PSP emulator for Android, Windows, Mac, Linux and iOS, written in C+"
+  },
+  {
+    "full": "libretro/RetroArch",
+    "isApp": false,
+    "signals": [],
+    "topics": [
+      "c",
+      "libretro",
+      "retroarch"
+    ],
+    "lang": "C",
+    "desc": "Cross-platform, sophisticated frontend for the libretro API. Licensed "
+  },
+  {
+    "full": "ggml-org/llama.cpp",
+    "isApp": false,
+    "signals": [],
+    "topics": [
+      "ggml"
+    ],
+    "lang": "C++",
+    "desc": "LLM inference in C/C++"
+  },
+  {
+    "full": "ggml-org/whisper.cpp",
+    "isApp": false,
+    "signals": [],
+    "topics": [
+      "inference",
+      "openai",
+      "speech-recognition",
+      "speech-to-text",
+      "transformer",
+      "whisper"
+    ],
+    "lang": "C++",
+    "desc": "Port of OpenAI's Whisper model in C/C++"
+  },
+  {
+    "full": "alibaba/MNN",
+    "isApp": false,
+    "signals": [],
+    "topics": [
+      "arm",
+      "convolution",
+      "deep-learning",
+      "embedded-devices",
+      "llm",
+      "machine-learning"
+    ],
+    "lang": "C++",
+    "desc": "MNN: A blazing-fast, lightweight inference engine battle-tested by Ali"
+  }
+]

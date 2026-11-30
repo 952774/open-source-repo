@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ToolArk 工具方舟</string>
+    <string name="title_activity_main">ToolArk 工具方舟</string>
+    <string name="package_name">com.toolark.market</string>
+    <string name="custom_url_scheme">com.toolark.market</string>
+</resources>

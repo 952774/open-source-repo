@@ -1,0 +1,80 @@
+apply plugin: 'com.android.application'
+
+/**
+ * 版本号单一来源：package.json.version。
+ * versionName 直接用版本号；versionCode 由 x.y.z 展开为 x*10000+y*100+z，
+ * 保证单调递增，避免桌面端踩过的"版本号滞后"坑。
+ */
+def pkgVersion = new groovy.json.JsonSlurper()
+    .parseText(new File(rootProject.projectDir.parentFile, 'package.json').text).version
+def versionParts = pkgVersion.tokenize('.').collect { it.toInteger() }
+def appVersionCode = versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
+
+/** 签名：优先环境变量（CI），其次本地 key.properties（gitignore），都没有则 release 不签名 */
+def keystoreFile = System.getenv('TOOLARK_KEYSTORE') ?: rootProject.file('app/toolark-release.jks').path
+def keystorePass = System.getenv('TOOLARK_KEYSTORE_PASS') ?: ''
+def signingKeyAlias = System.getenv('TOOLARK_KEY_ALIAS') ?: 'toolark'
+def keyPass = System.getenv('TOOLARK_KEY_PASS') ?: ''
+def hasSigning = keystorePass && file(keystoreFile).exists()
+
+android {
+    namespace "com.toolark.market"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.toolark.market"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode appVersionCode
+        versionName pkgVersion
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (hasSigning) {
+            release {
+                storeFile file(keystoreFile)
+                storePassword keystorePass
+                keyAlias signingKeyAlias
+                keyPassword keyPass
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (hasSigning) signingConfig signingConfigs.release
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "notes": "ToolArk Android v1.0.0\n\nToolArk 工具方舟首次登陆 Android。把桌面端的分类体系整套搬过来，应用清单全部换成 GitHub 上的真实开源 Android 应用。\n\n▍加：14 个分类 · 93 款开源应用\n\n沿用桌面端 14 个分类（开发效率 / 系统增强 / 桌面美化 / 远程互联 / 效率办公 / 媒体处理 / 网络下载 / 设计创作 / 安全隐私 / 社交沟通 / 影音娱乐 / 游戏工具 / AI 工具 / AI 增强）。\n清单由 GitHub API 逐条验真生成，404、镜像仓库、非应用类项目一律剔除；star / 许可证 / 更新时间均取自仓库真实数据。\n\n▍加：iOS App Store 风格界面\n\n大标题导航、编辑推荐大卡、分类横滑胶囊、热门排行榜、详情页截图横滑，配液态玻璃材质（半透明 + 高饱和模糊 + 内高光）与明暗双主题。\n\n▍加：iOS 式交互与机型适配\n\npush/pop 页面转场、按压缩放反馈、触觉反馈、物理返回键逐层退出；适配 320–430px 手机、平板与折叠屏（居中 560px）、刘海屏安全区与沉浸式状态栏。\n\n▍加：真实应用截图与自动更新\n\n43 个仓库从项目 README 提取了 99 张真实界面截图（走 gh-proxy 镜像，国内可达）；应用启动自动检查新版本，发现更新弹窗提示跳转 Release 页。\n\n▍加：完整设置页\n\n主题三态（跟随系统 / 浅色 / 深色）、检查 ToolArk 自身版本、批量检查收录应用的 GitHub Releases 新版本（30 分钟缓存避免限流）、清除缓存、关于。详情页提供「检查更新」直达该应用 Releases 页。\n\n▍改：iOS 27 液态玻璃质感\n\n多层流动光晕背景、镜面高光边缘、高饱和模糊、玻璃质感按钮与图标，配合弹簧动效；修复设置页排版、Tab 图标对比度、假按钮与空搜索等交互问题。\n\n点击「获取」会打开对应项目的 GitHub Releases 下载页，应用本体不静默安装第三方 APK。",
+  "pub_date": "2026-11-28T12:19:28Z",
+  "platform": "android",
+  "apk": {
+    "name": "ToolArk_Android_1.0.0.apk",
+    "size": 3153111,
+    "sha256": "a22d2c776dc4431684d06126ca152364825002a27effdc196efc415562d4313c",
+    "url": "https://gh-proxy.com/https://github.com/952774/open-source-repo/releases/download/android-v1.0.0/ToolArk_Android_1.0.0.apk"
+  }
+}
