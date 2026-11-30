@@ -34,8 +34,14 @@ def check_version() -> list[str]:
         try:
             cfg = json.loads(conf.read_text(encoding="utf-8"))
             print(f"capacitor appName: {cfg.get('appName')}")
+            if cfg.get("appId") != "com.toolark.market":
+                problems.append(f"capacitor appId 异常：{cfg.get('appId')}")
         except json.JSONDecodeError as e:
-            problems.append(f"capacitor.config.json 解析失败：{e}")
+            # 常见于误把 capacitor.config.ts 源码复制成 .json，会导致 App 启动崩溃
+            problems.append(
+                f"capacitor.config.json 不是合法 JSON（{e}）——"
+                "可能被误复制为 .ts 源码，App 会启动失败"
+            )
     return problems
 
 
