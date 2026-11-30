@@ -2,8 +2,10 @@ name: Build Android
 
 on:
   push:
-    branches: [main]
+    branches: [main, android]
   pull_request:
+    branches: [main, android]
+  workflow_dispatch:
 
 permissions:
   contents: read
