@@ -18,6 +18,58 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data" / "apps-raw.json"
 REPORT = ROOT / "reports" / "health-report.md"
+REPO = "952774/open-source-repo"
+GITHUB_RAW = f"https://github.com/{REPO}/releases/latest/download/latest-android.json"
+GHPROXY_RAW = f"https://gh-proxy.com/{GITHUB_RAW}"
+
+
+def fetch(url: str, timeout: int = 25) -> tuple[int, bytes]:
+    """返回 (HTTP状态码, body)，失败返回 (0, b'')。"""
+    req = urllib.request.Request(url, headers={"User-Agent": "toolark-android-health"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b""
+    except Exception:
+        return 0, b""
+
+
+def check_release_endpoints() -> tuple[list[str], list[str]]:
+    """巡检更新清单端点：GitHub 原地址 + gh-proxy 镜像，校验版本与 APK 可达性。"""
+    problems: list[str] = []
+    info: list[str] = []
+
+    versions: dict[str, str] = {}
+    for label, url in (("GitHub", GITHUB_RAW), ("gh-proxy", GHPROXY_RAW)):
+        status, body = fetch(url)
+        if status != 200:
+            problems.append(f"更新清单 {label} 端点不可达（HTTP {status}）")
+            continue
+        try:
+            data = json.loads(body)
+        except json.JSONDecodeError:
+            problems.append(f"更新清单 {label} 返回非 JSON")
+            continue
+        ver = data.get("version", "?")
+        versions[label] = ver
+        apk_url = (data.get("apk") or {}).get("url", "")
+        if not apk_url:
+            problems.append(f"更新清单 {label} 缺少 APK 下载地址")
+            continue
+        apk_status, _ = fetch(apk_url, timeout=60)
+        if apk_status != 200:
+            problems.append(f"APK 下载地址不可达（{label} 清单，HTTP {apk_status}）")
+        else:
+            info.append(f"{label}: 清单 v{ver}，APK 可达")
+
+    # 两个端点版本不一致 → CDN 缓存旧清单，需要提醒
+    if len(versions) == 2 and versions["GitHub"] != versions["gh-proxy"]:
+        problems.append(
+            f"清单版本不一致：GitHub={versions['GitHub']}，gh-proxy={versions['gh-proxy']}"
+            "（gh-proxy CDN 缓存未刷新，可等待过期或重发 Release）"
+        )
+    return problems, info
 
 
 def main() -> int:
@@ -65,27 +117,32 @@ def main() -> int:
             print(f"  {i}/{len(repos)}")
         time.sleep(0.1)
 
+    # 更新端点巡检（无论仓库检查如何都执行）
+    endpoint_problems, endpoint_info = check_release_endpoints()
+    problems = dead + endpoint_problems
+
     lines = [
         "# ToolArk Android 健康检查报告",
         "",
         f"- 检查仓库：{len(repos)}",
         f"- 已失效（404）：{len(dead)}",
         f"- 已归档：{len(archived)}",
-        "",
+        "- 更新端点：",
     ]
+    lines += [f"  - {s}" for s in endpoint_info] if endpoint_info else ["  - 无有效信息"]
+    lines += ["", "## 问题", ""] if problems else ["", "## 问题", "", "- 无"]
+    lines += [f"- {p}" for p in problems] + [""]
     if dead:
         lines += ["## 已失效仓库", ""] + [f"- {r}" for r in dead] + [""]
     if archived:
         lines += ["## 已归档仓库", ""] + [f"- {r}" for r in archived] + [""]
-    if not dead and not archived:
-        lines.append("全部正常。")
 
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text("\n".join(lines), encoding="utf-8")
     print(f"报告：{REPORT}")
-    print(f"失效 {len(dead)} / 归档 {len(archived)}")
+    print(f"失效 {len(dead)} / 归档 {len(archived)} / 端点问题 {len(endpoint_problems)}")
 
-    if dead and not args.no_fail:
+    if problems and not args.no_fail:
         return 1
     return 0
 

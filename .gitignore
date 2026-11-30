@@ -20,6 +20,7 @@ reports/*.png
 reports/*.jpg
 reports/gh-latest.json
 reports/online-latest.json
+reports/health-report.md
 !reports/final-today.png
 !reports/final-settings.png
 !reports/final-detail.png

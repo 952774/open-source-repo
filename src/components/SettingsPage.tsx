@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { APPS, CATEGORIES } from '../data/apps';
-import { checkAppUpdates, clearUpdateCache, type AppUpdateResult } from '../lib/appUpdate';
+import { checkAppUpdates, clearUpdateCache, CHECK_LIMIT, type AppUpdateResult, type UpdateCheckSummary } from '../lib/appUpdate';
 import { CURRENT_VERSION, checkUpdate } from '../lib/updater';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
@@ -17,6 +17,7 @@ export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToas
   const [checking, setChecking] = useState(false);
   const [progress, setProgress] = useState(0);
   const [results, setResults] = useState<AppUpdateResult[] | null>(null);
+  const [summary, setSummary] = useState<UpdateCheckSummary | null>(null);
   const [selfChecking, setSelfChecking] = useState(false);
 
   const unique = useMemo(() => {
@@ -40,10 +41,21 @@ export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToas
     setProgress(0);
     onToast('正在检查收录应用的新版本…');
     try {
-      const r = await checkAppUpdates(unique.slice(0, 30), '', (done, total) => setProgress(Math.round(done / total * 100)));
-      setResults(r);
-      const n = r.filter(x => x.newer).length;
-      onToast(n ? `发现 ${n} 款应用有新版本` : '已检查 30 款应用，暂无新版本');
+      const s = await checkAppUpdates(unique.slice(0, CHECK_LIMIT), '', (done, total) => setProgress(Math.round(done / total * 100)));
+      setResults(s.results);
+      setSummary(s);
+      // 如实反馈：有新版本 / 全部失败 / 部分失败 / 干净
+      if (s.checked === 0) {
+        onToast('没有可检查的应用');
+      } else if (s.rateLimited && s.errors === s.checked) {
+        onToast(`GitHub API 限流（抽查 ${s.checked} 款全部失败），请稍后再试`);
+      } else if (s.newer > 0) {
+        onToast(`抽查 ${s.checked} 款，发现 ${s.newer} 款有新版本${s.errors ? `，${s.errors} 款检查失败` : ''}`);
+      } else if (s.errors > 0) {
+        onToast(`抽查 ${s.checked} 款：${s.errors} 款失败，其余暂无新版本`);
+      } else {
+        onToast(`已抽查 ${s.checked} 款，暂无新版本`);
+      }
     } catch {
       onToast('检查失败，请稍后重试');
     } finally {
@@ -67,6 +79,7 @@ export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToas
   const clearCache = () => {
     clearUpdateCache();
     setResults(null);
+    setSummary(null);
     onToast('缓存已清除');
   };
 
@@ -111,14 +124,15 @@ export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToas
         </button>
         <button className="settings-row" onClick={runCheck} disabled={checking}>
           <span className="settings-ic" style={{ background: '#34c759' }}>🔄</span>
-          <span className="settings-label">{checking ? `检查中 ${progress}%` : '检查收录应用更新'}</span>
+          <span className="settings-label">{checking ? `检查中 ${progress}%` : `抽查 ${CHECK_LIMIT} 款应用更新`}</span>
           {newerCount > 0 && <span className="settings-badge">{newerCount} 个更新</span>}
           <span className="settings-chevron">›</span>
         </button>
         {results && (
           <div className="settings-result">
-            已检查 {results.length} 款 · {releaseCount} 款有 Release
-            {newerCount > 0 && ` · ${newerCount} 款可更新`}
+            {summary
+              ? `抽查 ${summary.checked}/${unique.length} 款 · ${releaseCount} 款有 Release · ${summary.newer} 款可更新${summary.errors ? ` · ${summary.errors} 款失败${summary.rateLimited ? '（API 限流）' : ''}` : ''}`
+              : `缓存 ${results.length} 款结果 · ${releaseCount} 款有 Release · ${newerCount} 款可更新`}
           </div>
         )}
         {checking && <div className="settings-progress"><div style={{ width: `${progress}%` }} /></div>}
@@ -135,7 +149,7 @@ export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToas
         <div className="settings-row" style={{ cursor: 'default' }}>
           <span className="settings-ic" style={{ background: '#5e5ce6' }}>📦</span>
           <span className="settings-label">应用清单</span>
-          <span className="settings-value">{APPS.length} 条 · {CATEGORIES.length} 类</span>
+          <span className="settings-value">{unique.length} 款 · {CATEGORIES.length} 类</span>
         </div>
       </div>
 

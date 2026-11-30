@@ -758,6 +758,26 @@ img { display: block; }
   to { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
 
+/* ---------- 收藏 / 已安装标记 ---------- */
+.installed-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ios-green);
+  background: rgba(48, 209, 88, .12);
+  padding: 1px 6px;
+  border-radius: 6px;
+  vertical-align: middle;
+  margin-left: 3px;
+}
+.fav-badge { color: #ff9f0a; font-size: 12px; margin-left: 3px; }
+.big-btn.icon-btn {
+  flex: 0 0 50px;
+  font-size: 22px;
+  line-height: 1;
+}
+.big-btn.icon-btn.faved { color: #ff9f0a; }
+
 /* ---------- 设置页（iOS Settings 风格） ---------- */
 .settings-page { padding-top: 0; width: 100vw; max-width: 100%; overflow-x: clip; }
 .settings-hero {

@@ -56,7 +56,10 @@ def check_data() -> list[str]:
                 problems.append(f"fullName 格式异常：{item.get('fullName')}")
             if item.get("stars", 0) < 0:
                 problems.append(f"stars 异常：{item.get('fullName')}")
-    print(f"apps: {total} 条，{len(raw)} 个分类")
+    unique = len({a.get("fullName") for items in raw.values() for a in items})
+    print(f"apps: {total} 条分类条目 / {unique} 款唯一应用，{len(raw)} 个分类")
+    if unique >= total:
+        problems.append("全量条目与唯一应用数相同，去重逻辑可能失效")
     if len(raw) != 14:
         problems.append(f"分类数应为 14，实际 {len(raw)}")
 
@@ -107,6 +110,48 @@ def check_latest() -> list[str]:
     return problems
 
 
+def check_android_signals() -> list[str]:
+    """归并 audit-android.mjs 的静态判定：每个仓库的 topics/description 至少要有一条 Android 信号。
+
+    注意：这里只做静态检查（不调 API，避免 CI 每次跑 5 分钟）。
+    完整 API 审计用 scripts/audit-android.mjs 按需执行。
+    """
+    problems: list[str] = []  # 仅警告，不计入失败（跨平台应用仓库常不带 Android 标签）
+    raw = json.loads((SRC / "data" / "apps-raw.json").read_text(encoding="utf-8"))
+    no_signal: list[str] = []
+    for items in raw.values():
+        for a in items:
+            top = " ".join(a.get("topics", []) or []).lower()
+            desc = (a.get("description") or "").lower()
+            home = (a.get("homepage") or "").lower()
+            has_signal = (
+                "android" in top or "android" in desc
+                or "f-droid.org" in home or "play.google.com" in home
+            )
+            if not has_signal:
+                no_signal.append(a.get("fullName", "?"))
+    print(f"Android 信号检查：{len(no_signal)} 个仓库无明确信号（跨平台应用属正常）")
+    if no_signal:
+        print("  提示：以下仓库可用 audit-android.mjs 复核：" + ", ".join(sorted(set(no_signal))[:8]))
+    return problems
+
+
+def check_installed_mapping() -> list[str]:
+    """packageName 只能来自 homepage 的 F-Droid 链接，不能编造。"""
+    problems: list[str] = []
+    raw = json.loads((SRC / "data" / "apps-raw.json").read_text(encoding="utf-8"))
+    apps_ts = (SRC / "data" / "apps.ts").read_text(encoding="utf-8")
+    if "f-droid" not in apps_ts or "packageName" not in apps_ts:
+        problems.append("packageName 提取逻辑缺失或被改动")
+    mapped = 0
+    for items in raw.values():
+        for a in items:
+            if "f-droid.org" in (a.get("homepage") or ""):
+                mapped += 1
+    print(f"包名映射：{mapped} 个应用可从 homepage 提取（其余不猜）")
+    return problems
+
+
 def check_signing() -> list[str]:
     """签名密钥不应入库。"""
     problems: list[str] = []
@@ -123,7 +168,8 @@ def check_signing() -> list[str]:
 def main() -> int:
     print("=== ToolArk Android 自检 ===")
     problems = []
-    for check in (check_version, check_data, check_shots, check_latest, check_signing):
+    for check in (check_version, check_data, check_android_signals, check_installed_mapping,
+                  check_shots, check_latest, check_signing):
         print(f"\n[{check.__name__}]")
         problems.extend(check())
 

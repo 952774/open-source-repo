@@ -66,6 +66,8 @@ export interface AppItem {
   homepage: string;
   repo: string;
   fullName: string;
+  /** Android 包名（仅当仓库 homepage 明确给出 F-Droid 包名时才有，不猜） */
+  packageName: string;
   shots: string[];
   language: string;
   icon: string;
@@ -265,6 +267,7 @@ export const APPS: AppItem[] = Object.entries(raw)
         homepage: r.homepage,
         repo: r.repo,
         fullName: r.fullName,
+        packageName: (r.homepage || '').match(/f-droid\.org\/(?:en\/)?packages\/([a-zA-Z0-9_.]+)/i)?.[1] || '',
         shots: (shotsJson as Record<string, string[]>)[r.fullName] || [],
         language: r.language,
         icon: CAT_GLYPH[cat] || GLYPHS[h % GLYPHS.length],

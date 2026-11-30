@@ -2,6 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { APPS, CATEGORIES, HOT_KEYWORDS, appsOf, getCategory, searchApps, uniqueApps, type AppItem, type CategoryId } from './data/apps';
 import UpdateDialog from './components/UpdateDialog';
 import SettingsPage, { type ThemeMode } from './components/SettingsPage';
+import { AppStateContext, useAppState } from './lib/appState';
+import { getFavorites, toggleFavorite as toggleFav } from './lib/favorites';
+import { detectInstalled } from './lib/installed';
+import { resolveDownloadUrl } from './lib/download';
 
 type TabId = 'today' | 'apps' | 'search' | 'profile';
 
@@ -125,17 +129,23 @@ function AppIcon({ app, size = 'md' }: { app: AppItem; size?: 'sm' | 'md' | 'lg'
 }
 
 /* ---------- 应用行 ---------- */
-function AppRow({ app, rank, onOpen, onGet }: { app: AppItem; rank?: number; onOpen: () => void; onGet: () => void }) {
+function AppRow({ app, rank, onOpen, onGet }: {
+  app: AppItem; rank?: number; onOpen: () => void; onGet: () => void;
+}) {
+  const { favorites, installed } = useAppState();
+  const isInstalled = installed.has(app.packageName) && !!app.packageName;
+  const isFav = favorites.includes(app.fullName);
+  const badge = isInstalled ? <span className="installed-badge">已安装</span> : isFav ? <span className="fav-badge">★</span> : null;
   if (rank !== undefined) {
     return (
       <button className="rank-row" onClick={onOpen}>
         <span className="rank-num">{rank}</span>
         <AppIcon app={app} size="sm" />
         <div className="app-meta">
-          <div className="app-name">{app.name}</div>
+          <div className="app-name">{app.name} {badge}</div>
           <div className="app-sub">{app.nameEn} · {app.starsText} stars</div>
         </div>
-        <span className="get-btn" onClick={(e) => { e.stopPropagation(); onGet(); }}>获取</span>
+        <span className="get-btn" onClick={(e) => { e.stopPropagation(); onGet(); }}>{isInstalled ? '打开' : '获取'}</span>
       </button>
     );
   }
@@ -143,11 +153,11 @@ function AppRow({ app, rank, onOpen, onGet }: { app: AppItem; rank?: number; onO
     <div className="app-row" onClick={onOpen} role="button" tabIndex={0}>
       <AppIcon app={app} />
       <div className="app-meta">
-        <div className="app-name">{app.name}</div>
+        <div className="app-name">{app.name} {badge}</div>
         <div className="app-sub">{app.nameEn}</div>
         <div className="app-stars"><Svg.star className="star-ic" style={{ width: 11, height: 11 }} /> <b>{app.starsText}</b> · {getCategory(app.category).name}</div>
       </div>
-      <button className="get-btn" onClick={(e) => { e.stopPropagation(); onGet(); }}>获取</button>
+      <button className="get-btn" onClick={(e) => { e.stopPropagation(); onGet(); }}>{isInstalled ? '打开' : '获取'}</button>
     </div>
   );
 }
@@ -233,23 +243,28 @@ function TodayPage({ onOpen, onGet, goSearch, goCategory }: {
 /* ---------- 应用页（分类 + 列表） ---------- */
 function AppsPage({ onOpen, onGet, goSearch }: { onOpen: (a: AppItem) => void; onGet: (a: AppItem) => void; goSearch: () => void }) {
   const [scrolled, setScrolled] = useState(false);
-  const [cat, setCat] = useState<CategoryId | 'all'>('all');
-  const list = cat === 'all' ? APPS : appsOf(cat);
+  const [cat, setCat] = useState<CategoryId | 'all' | 'fav'>('all');
+  const { favorites } = useAppState();
+  const list = cat === 'all' ? uniqueApps() : cat === 'fav'
+    ? uniqueApps().filter(a => favorites.includes(a.fullName))
+    : appsOf(cat);
   return (
     <div className="page scroll" onScroll={(e) => setScrolled((e.target as HTMLElement).scrollTop > 8)}>
-      <NavBar eyebrow="TOOLARK · 工具方舟" title="App" subtitle={`${APPS.length} 款开源 Android 应用`} onSearch={goSearch} scrolled={scrolled} />
+      <NavBar eyebrow="TOOLARK · 工具方舟" title="App" subtitle={`${uniqueApps().length} 款开源 Android 应用`} onSearch={goSearch} scrolled={scrolled} />
       <div className="cat-scroll" style={{ marginTop: 14 }}>
         <button className={`cat-chip ${cat === 'all' ? 'active' : ''}`} onClick={() => setCat('all')}>全部</button>
+        <button className={`cat-chip ${cat === 'fav' ? 'active' : ''}`} onClick={() => setCat('fav')}>★ 收藏 {favorites.length ? `(${favorites.length})` : ''}</button>
         {CATEGORIES.map(c => (
           <button key={c.id} className={`cat-chip ${cat === c.id ? 'active' : ''}`} onClick={() => setCat(c.id)}>{c.icon} {c.name}</button>
         ))}
       </div>
       <div className="section" style={{ marginTop: 16 }}>
         <div className="section-head">
-          <span className="section-title">{cat === 'all' ? '全部应用' : getCategory(cat).name}</span>
+          <span className="section-title">{cat === 'all' ? '全部应用' : cat === 'fav' ? '我的收藏' : getCategory(cat).name}</span>
           <span className="section-action">{list.length} 款</span>
         </div>
-        {list.map(app => <AppRow key={app.id} app={app} onOpen={() => onOpen(app)} onGet={() => onGet(app)} />)}
+        {list.length ? list.map(app => <AppRow key={app.id} app={app} onOpen={() => onOpen(app)} onGet={() => onGet(app)} />)
+          : <div className="empty"><div className="empty-glyph">★</div><div className="empty-title">还没有收藏</div><div className="empty-sub">在应用详情页点 ☆ 收藏</div></div>}
       </div>
     </div>
   );
@@ -304,7 +319,18 @@ function SearchPage({ onOpen, onGet }: { onOpen: (a: AppItem) => void; onGet: (a
 }
 
 /* ---------- 详情页（iOS push 栈） ---------- */
-function DetailPage({ app, onClose, onGet }: { app: AppItem; onClose: () => void; onGet: (a: AppItem) => void }) {
+function DetailPage({ app, onClose, onGet }: {
+  app: AppItem; onClose: () => void; onGet: (a: AppItem) => void;
+}) {
+  const { favorites, installed, toggleFavorite } = useAppState();
+  const isInstalled = !!app.packageName && installed.has(app.packageName);
+  const isFav = favorites.includes(app.fullName);
+  const onToggleFavorite = () => {
+    const added = toggleFavorite(app.fullName);
+    haptic();
+    // toast 通过 context 不方便，直接浮层提示由 toast 组件处理，这里静默
+    void added;
+  };
   const [entered, setEntered] = useState(false);
   const [closing, setClosing] = useState(false);
   const [navTitle, setNavTitle] = useState(false);
@@ -348,8 +374,9 @@ function DetailPage({ app, onClose, onGet }: { app: AppItem; onClose: () => void
       </div>
 
       <div className="detail-actions">
-        <button className="big-btn" onClick={() => onGet(app)}>获取</button>
+        <button className="big-btn" onClick={() => onGet(app)}>{isInstalled ? '打开' : '获取'}</button>
         <button className="big-btn ghost" onClick={() => openExternal(`${app.repo}/releases`)}>检查更新</button>
+        <button className={`big-btn icon-btn ${isFav ? 'faved' : ''}`} onClick={onToggleFavorite} title={isFav ? '取消收藏' : '收藏'}>{isFav ? '★' : '☆'}</button>
       </div>
 
       <div className="stat-row">
@@ -449,7 +476,13 @@ const TABS: { id: TabId; label: string; icon: (p: SvgProps) => JSX.Element }[] =
 ];
 
 export default function App() {
-  const [tab, setTab] = useState<TabId>(() => location.hash === '#settings' ? 'profile' : 'today');
+  const [tab, setTab] = useState<TabId>(() => {
+    const h = location.hash;
+    if (h === '#settings') return 'profile';
+    if (h === '#apps') return 'apps';
+    if (h === '#search') return 'search';
+    return 'today';
+  });
   // 支持 #app/<id> 直接打开详情，便于调试与分享
   const [detail, setDetail] = useState<AppItem | null>(() => {
     const m = location.hash.match(/#app\/([^/?#]+)/);
@@ -459,12 +492,28 @@ export default function App() {
   const [category, setCategory] = useState<CategoryId | null>(null);
   const { mode: themeMode, setThemeMode } = useTheme();
   const { msg, show } = useToast();
+  const [favorites, setFavorites] = useState<string[]>(() => getFavorites());
+  const [installed, setInstalled] = useState<Set<string>>(new Set());
+
+  // 原生侧查询已安装包（仅对有明确包名的应用）
+  useEffect(() => {
+    detectInstalled(uniqueApps()).then(setInstalled).catch(() => {});
+  }, []);
+
+  const toggleFavorite = (fullName: string) => {
+    const added = toggleFav(fullName);
+    setFavorites(getFavorites());
+    show(added ? '已收藏' : '已取消收藏');
+    return added;
+  };
 
   const openApp = (a: AppItem) => { haptic(); setDetail(a); };
   // 「获取」直达 GitHub Releases 下载页（有 releases 的仓库），否则回仓库首页
-  const getApp = (a: AppItem) => {
-    show(`正在打开 ${a.name} 的下载页…`);
-    openExternal(`${a.repo}/releases`);
+  const getApp = async (a: AppItem) => {
+    show(`正在查找 ${a.name} 的下载地址…`);
+    const url = await resolveDownloadUrl(a);
+    show(url.endsWith('.apk') ? `正在打开 ${a.name} 的 APK 下载…` : `正在打开 ${a.name} 的下载页…`);
+    openExternal(url);
   };
   const switchTab = (t: TabId) => { haptic(); setTab(t); };
 
@@ -479,7 +528,13 @@ export default function App() {
     return () => { delete (window as unknown as { toolarkBack?: () => void }).toolarkBack; };
   }, [detail, category]);
 
+  const appState = { favorites, installed, toggleFavorite, openApp: (fullName: string) => {
+    const a = APPS.find(x => x.fullName === fullName);
+    if (a) openApp(a);
+  } };
+
   return (
+    <AppStateContext.Provider value={appState}>
     <div className="app-shell">
       {tab === 'today' && <TodayPage key="today" onOpen={openApp} onGet={getApp} goSearch={() => switchTab('search')} goCategory={(c) => { haptic(); setCategory(c); }} />}
       {tab === 'apps' && <AppsPage key="apps" onOpen={openApp} onGet={getApp} goSearch={() => switchTab('search')} />}
@@ -501,5 +556,6 @@ export default function App() {
       {msg && <div className="toast">{msg}</div>}
       <UpdateDialog onOpenUrl={openExternal} />
     </div>
+    </AppStateContext.Provider>
   );
 }

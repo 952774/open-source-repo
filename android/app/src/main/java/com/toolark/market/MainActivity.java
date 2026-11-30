@@ -26,6 +26,7 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         applyImmersiveStatusBar();
         registerPlugin(NavigationPlugin.class);
+        registerPlugin(AppsPlugin.class);
     }
 
     @Override
