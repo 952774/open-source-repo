@@ -37,8 +37,8 @@ export default function UpdateDialog({ onOpenUrl }: { onOpenUrl: (url: string) =
   const upgrade = () => {
     if (!info) return;
     close();
-    // 应用内下载 + 安装；Web 预览降级为打开链接
-    apkDownload.download(info.apk.url, info.apk.name);
+    // 应用内下载 + 安装；清单里有 SHA-256，安装前校验防篡改
+    apkDownload.download(info.apk.url, info.apk.name, info.apk.sha256);
   };
 
   if (!info) return null;

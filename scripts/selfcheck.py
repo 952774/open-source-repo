@@ -77,6 +77,24 @@ def check_data() -> list[str]:
     return problems
 
 
+def check_icons() -> list[str]:
+    """真实图标覆盖率：低于 80% 提醒（多为仓库无标准图标路径）。"""
+    problems: list[str] = []
+    icons_path = SRC / "data" / "icons-raw.json"
+    if not icons_path.exists():
+        problems.append("icons-raw.json 缺失，需运行 scripts/fetch-icons.mjs")
+        return problems
+    icons = json.loads(icons_path.read_text(encoding="utf-8"))
+    raw = json.loads((SRC / "data" / "apps-raw.json").read_text(encoding="utf-8"))
+    repos = {a["fullName"] for items in raw.values() for a in items}
+    hit = len([r for r in repos if icons.get(r)])
+    ratio = hit / len(repos) if repos else 0
+    print(f"真实图标：{hit}/{len(repos)}（{ratio:.0%}）")
+    if ratio < 0.8:
+        problems.append(f"图标覆盖率仅 {ratio:.0%}，低于 80%")
+    return problems
+
+
 def check_shots() -> list[str]:
     """截图数据：URL 合法且走可达镜像。"""
     problems: list[str] = []
@@ -175,7 +193,7 @@ def main() -> int:
     print("=== ToolArk Android 自检 ===")
     problems = []
     for check in (check_version, check_data, check_android_signals, check_installed_mapping,
-                  check_shots, check_latest, check_signing):
+                  check_icons, check_shots, check_latest, check_signing):
         print(f"\n[{check.__name__}]")
         problems.extend(check())
 

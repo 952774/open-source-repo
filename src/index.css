@@ -372,6 +372,22 @@ img { display: block; }
     radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.22), transparent 55%);
   pointer-events: none;
 }
+/* 真实图标：img 铺满 + 白底（多数应用图标是透明背景 PNG） */
+.app-icon.has-img {
+  background: #fff !important;
+  padding: 0;
+}
+.app-icon.has-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  display: block;
+}
+/* 真实图标不需要镜面高光叠加（会糊） */
+.app-icon.has-img::after { background: linear-gradient(160deg, rgba(255,255,255,.18), transparent 45%); }
+[data-theme="dark"] .app-icon.has-img { background: #fff; }
+
 .app-row:active .app-icon, .rank-row:active .app-icon { transform: scale(.92); }
 .app-icon.sm { width: 46px; height: 46px; flex-basis: 46px; font-size: 24px; border-radius: 13px; }
 .app-icon.lg { width: 74px; height: 74px; flex-basis: 74px; font-size: 38px; border-radius: 17px; }

@@ -153,6 +153,48 @@ public class DownloadPlugin extends Plugin {
         call.resolve(ret);
     }
 
+    /** 删除本地文件（校验失败时清理） */
+    @PluginMethod
+    public void removeFile(PluginCall call) {
+        String path = call.getString("path");
+        if (path == null || path.isEmpty()) {
+            call.reject("path is required");
+            return;
+        }
+        safeDelete(new File(path));
+        call.resolve();
+    }
+
+    /** 计算本地文件 SHA-256（供 Web 层校验下载完整性） */
+    @PluginMethod
+    public void sha256(PluginCall call) {
+        String path = call.getString("path");
+        if (path == null || path.isEmpty()) {
+            call.reject("path is required");
+            return;
+        }
+        File file = new File(path);
+        if (!file.exists()) {
+            call.reject("文件不存在");
+            return;
+        }
+        new Thread(() -> {
+            try (java.io.InputStream in = new java.io.FileInputStream(file)) {
+                java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+                byte[] buf = new byte[8192];
+                int read;
+                while ((read = in.read(buf)) != -1) md.update(buf, 0, read);
+                StringBuilder sb = new StringBuilder();
+                for (byte b : md.digest()) sb.append(String.format("%02x", b));
+                JSObject ret = new JSObject();
+                ret.put("sha256", sb.toString());
+                resolveOnUi(call, ret);
+            } catch (Exception e) {
+                rejectOnUi(call, "计算哈希失败：" + e.getMessage());
+            }
+        }, "toolark-sha256").start();
+    }
+
     /** 检测是否允许安装未知来源应用（Android 8+） */
     @PluginMethod
     public void canInstall(PluginCall call) {

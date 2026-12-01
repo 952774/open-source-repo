@@ -1,12 +1,12 @@
 {
-  "version": "1.0.1",
-  "notes": "ToolArk Android v1.0.1\n\n▍改：应用内直接下载安装\n\n点击「获取」或「立即升级」后，直接在应用内下载 APK 并调起系统安装界面，不再跳转 GitHub 网页。下载过程显示实时进度，支持取消。\n\n▍改：升级提示带更新内容\n\n发现新版本时弹窗分段展示本次更新说明，小节标题加粗，一眼看清改了什么。点击「立即升级」即可应用内完成更新。\n\n▍改：安装权限引导\n\nAndroid 8+ 首次安装需授权「安装未知应用」。下载完成后若未授权，会弹出引导页，授权后可继续安装，不会白下载。\n\n▍说明\n\n· 部分开源项目未在 Release 中提供 APK 资产，点击「获取」仍会跳转该项目 Releases 页（无法直链下载）。\n· 应用本体更新与第三方应用下载均走 gh-proxy 国内镜像，速度更稳。\n· 当前签名为演示自签名证书，正式分发建议替换为你自己的密钥。",
-  "pub_date": "2026-12-01T04:55:51Z",
+  "version": "1.0.2",
+  "notes": "ToolArk Android v1.0.2\n\n▍新：真实应用图标\n\n全站换成应用的真实图标，不再用 emoji 占位。69 款应用里 63 款已抓取到官方图标（其余保持占位）。\n\n▍新：拼音搜索\n\n搜索框现在认拼音首字母：输 zd 找「终端」，wjgl 找「文件管理」，bj 找「笔记」。同时支持直接搜分类名（如「远程互联」「开发效率」）。\n\n▍改：装完立刻显示「已安装」\n\n从系统安装界面返回应用时自动重新检测，不用重启就能看到「已安装」和「打开」按钮。\n\n▍加固：下载更安全、更稳\n\n· 升级包下载后校验 SHA-256，不匹配直接阻止安装，防止镜像返回被篡改的文件\n· 下载中重复点击不再触发，避免并发写坏文件\n· 主镜像失败时自动切换备用镜像（gh-proxy → ghfast → 直连），不再单点全挂\n\n▍数据\n\n应用星标数与最后更新日期已刷新到最新，排行榜会反映真实热度。",
+  "pub_date": "2026-12-01T10:36:39Z",
   "platform": "android",
   "apk": {
-    "name": "ToolArk_Android_1.0.1.apk",
-    "size": 3317201,
-    "sha256": "7e82e24717989e0e4c5a7fe9c328a6c412ce0d34655e50bd53c1341d047490a2",
-    "url": "https://gh-proxy.com/https://github.com/952774/open-source-repo/releases/download/android-v1.0.1/ToolArk_Android_1.0.1.apk"
+    "name": "ToolArk_Android_1.0.2.apk",
+    "size": 3403639,
+    "sha256": "cc838fa643fb835ada8c4db8038e13825a0a68c338c53de11cd7a965b35044ca",
+    "url": "https://gh-proxy.com/https://github.com/952774/open-source-repo/releases/download/android-v1.0.2/ToolArk_Android_1.0.2.apk"
   }
 }

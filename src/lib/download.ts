@@ -40,8 +40,8 @@ export async function resolveDownloadUrl(app: AppItem): Promise<string> {
       || formal.find(a => /\d/.test(a.name))
       || formal[0]
       || apks[0];
-    // 国内直连 github release 慢，走 gh-proxy 镜像（仅代理下载，不改变 APK 内容）
-    const url = 'https://gh-proxy.com/' + pick.browser_download_url;
+    // 返回原始 GitHub 地址，镜像由 apkDownload 统一生成并逐个重试
+    const url = pick.browser_download_url;
     writeCache(app.fullName, url);
     return url;
   } catch {

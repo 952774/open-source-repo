@@ -71,7 +71,7 @@ export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToas
     setSelfChecking(false);
     if (info) {
       onToast(`发现新版本 ${info.version}，正在下载…`);
-      apkDownload.download(info.apk.url, info.apk.name);
+      apkDownload.download(info.apk.url, info.apk.name, info.apk.sha256);
     } else {
       onToast('当前已是最新版本');
     }

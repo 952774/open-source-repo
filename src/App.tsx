@@ -121,13 +121,28 @@ function useTheme() {
   return { theme, mode, setThemeMode };
 }
 
-/* ---------- 应用图标 ---------- */
+/* ---------- 图片镜像：raw.githubusercontent 国内不通，统一走 gh-proxy ---------- */
+function mirrorImg(url: string): string {
+  if (!url) return url;
+  if (url.startsWith('https://gh-proxy.com/') || url.startsWith('https://ghfast.top/')) return url;
+  if (url.startsWith('https://raw.githubusercontent.com/') || url.startsWith('https://github.com/')) {
+    return 'https://gh-proxy.com/' + url;
+  }
+  return url;
+}
+
+/* ---------- 应用图标：真实图标优先，加载失败回退 emoji ---------- */
 function AppIcon({ app, size = 'md' }: { app: AppItem; size?: 'sm' | 'md' | 'lg' }) {
-  return (
-    <div className={`app-icon ${size === 'md' ? '' : size}`} style={{ background: app.color }}>
-      {app.icon}
-    </div>
-  );
+  const [failed, setFailed] = useState(false);
+  const cls = `app-icon ${size === 'md' ? '' : size}`;
+  if (app.iconUrl && !failed) {
+    return (
+      <div className={`${cls} has-img`} style={{ background: app.color }}>
+        <img src={mirrorImg(app.iconUrl)} alt={app.name} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+      </div>
+    );
+  }
+  return <div className={cls} style={{ background: app.color }}>{app.icon}</div>;
 }
 
 /* ---------- 应用行 ---------- */
@@ -394,7 +409,7 @@ function DetailPage({ app, onClose, onGet }: {
       <div className="shots-scroll">
         {app.shots.length > 0 ? app.shots.map((url, i) => (
           <div key={i} className="shot shot-real" style={{ background: app.color }}>
-            <img src={url} alt={`${app.name} 截图 ${i + 1}`} loading="lazy"
+            <img src={mirrorImg(url)} alt={`${app.name} 截图 ${i + 1}`} loading="lazy"
               onError={(e) => { (e.target as HTMLElement).style.display = 'none'; }} />
           </div>
         )) : [
@@ -500,6 +515,21 @@ export default function App() {
   // 原生侧查询已安装包（仅对有明确包名的应用）
   useEffect(() => {
     detectInstalled(uniqueApps()).then(setInstalled).catch(() => {});
+  }, []);
+
+  // 从安装界面/后台返回时重新检测，装完回来马上显示「已安装」
+  useEffect(() => {
+    let remove: (() => void) | undefined;
+    (async () => {
+      try {
+        const { App: CapApp } = await import('@capacitor/app');
+        const h = await CapApp.addListener('appStateChange', ({ isActive }) => {
+          if (isActive) detectInstalled(uniqueApps()).then(setInstalled).catch(() => {});
+        });
+        remove = () => { h.remove(); };
+      } catch { /* web 环境忽略 */ }
+    })();
+    return () => remove?.();
   }, []);
 
   const toggleFavorite = (fullName: string) => {

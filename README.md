@@ -11,6 +11,10 @@
 - **设置**：完整设置页 —— 主题三态、检查 ToolArk 版本、检查收录应用更新（GitHub Releases 真实数据 + 30 分钟缓存）、清除缓存
 - **详情**：「获取」应用内下载 APK 并调起安装（不再跳网页），「检查更新」查看该应用最新版本
 - **下载**：原生 `DownloadPlugin`（HttpURLConnection + FileProvider）实现应用内下载/安装，实时进度、可取消、安装权限引导；无 APK 资产的项目才回退 Releases 页
+- **安全**：升级包下载后校验 SHA-256，不匹配阻止安装；下载并发保护；主镜像失败自动切换备用（gh-proxy → ghfast → 直连）
+- **图标**：63/69 应用使用抓取的真实图标，其余回退 emoji；图标与截图统一走 gh-proxy 镜像加载
+- **搜索**：支持中文名、英文名、描述、开发者、分类名，以及拼音首字母（`zd` → 终端）
+- **安装态**：回前台自动重检测已安装包，装完即显示「已安装 / 打开」
 - **升级**：更新弹窗分段展示更新内容，「立即升级」应用内下载安装，设置页也可手动检查
 
 ## 数据来源（不编造）
@@ -68,7 +72,7 @@ export TOOLARK_KEYSTORE_PASS=...
 export TOOLARK_KEY_PASS=...
 
 # 3. 一键发布（构建 → 生成清单 → 创建 Release → 上传）
-python scripts/release.py --version 1.0.1 --notes-file RELEASE_NOTES_1.0.1.md
+python scripts/release.py --version 1.0.2 --notes-file RELEASE_NOTES_1.0.2.md
 ```
 
 脚本会校验 package.json 版本号、构建签名 APK、生成 `latest-android.json`（含 gh-proxy 镜像地址 + SHA256 + 纯文本更新说明），最后创建 Release 上传。同名 Release 已存在会先删后重建。
@@ -126,6 +130,8 @@ android/                     Capacitor 原生工程（DownloadPlugin 下载安�
 scripts/
   fetch-apps.mjs             应用清单拉取与验真
   fetch-shots.mjs            截图抓取
+  fetch-icons.mjs            真实应用图标抓取（--only 增量补抓）
+  update-metadata.mjs        刷新 stars/pushedAt 等动态字段
   release.py                 一键发布
   make-latest-json.py        生成更新清单
   publish_release.py         创建 Release 并上传

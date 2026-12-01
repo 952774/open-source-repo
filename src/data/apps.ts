@@ -5,6 +5,8 @@
  */
 import rawJson from './apps-raw.json';
 import shotsJson from './shots-raw.json';
+import iconsJson from './icons-raw.json';
+import { pinyinInitials } from '../lib/pinyin';
 
 export type CategoryId =
   | 'dev' | 'system' | 'beautify' | 'remote' | 'office' | 'media' | 'network'
@@ -70,7 +72,8 @@ export interface AppItem {
   packageName: string;
   shots: string[];
   language: string;
-  icon: string;
+  icon: string;        // emoji 兜底
+  iconUrl: string;     // 真实应用图标（原始 raw 地址，渲染时走镜像）；空串表示无
   color: string;
   featured: boolean;
 }
@@ -271,6 +274,7 @@ export const APPS: AppItem[] = Object.entries(raw)
         shots: (shotsJson as Record<string, string[]>)[r.fullName] || [],
         language: r.language,
         icon: CAT_GLYPH[cat] || GLYPHS[h % GLYPHS.length],
+        iconUrl: (iconsJson as Record<string, string>)[r.fullName] || '',
         color: GRADIENTS[h % GRADIENTS.length],
         featured: featuredIds.has(key),
       } as AppItem;
@@ -299,12 +303,21 @@ export function uniqueApps(): AppItem[] {
 export function searchApps(query: string): AppItem[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
-  return uniqueApps().filter((a) =>
-    [a.name, a.nameEn, a.description, a.fullName, ...a.scenarios]
-      .join(' ')
-      .toLowerCase()
-      .includes(q)
-  );
+  return uniqueApps().filter((a) => {
+    const cat = CATEGORIES.find(c => c.id === a.category);
+    const haystack = [
+      a.name, a.nameEn, a.description, a.fullName, ...a.scenarios,
+      cat?.name || '', cat?.desc || '',
+    ].join(' ').toLowerCase();
+    if (haystack.includes(q)) return true;
+    // 拼音首字母：'zd' 命中「终端」；纯字母查询才启用，避免中文串误伤
+    if (/^[a-z]+$/.test(q)) {
+      const zhText = `${a.name} ${cat?.name || ''}`;
+      const initials = pinyinInitials(zhText);
+      if (initials.includes(q)) return true;
+    }
+    return false;
+  });
 }
 
 export const HOT_KEYWORDS = ['终端', '文件管理', '启动器', '播放器', '密码', '远程', '大模型', '笔记', '浏览器', '模拟器'];
