@@ -1,7 +1,7 @@
 {
   "name": "toolark-android",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "ToolArk 工具方舟 · Android 版 —— GitHub 优质开源 Android 应用聚合市场",
   "scripts": {

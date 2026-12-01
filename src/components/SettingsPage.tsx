@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { APPS, CATEGORIES } from '../data/apps';
 import { checkAppUpdates, clearUpdateCache, CHECK_LIMIT, type AppUpdateResult, type UpdateCheckSummary } from '../lib/appUpdate';
 import { CURRENT_VERSION, checkUpdate } from '../lib/updater';
+import { apkDownload } from '../lib/apkDownload';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 
@@ -69,8 +70,8 @@ export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToas
     const info = await checkUpdate();
     setSelfChecking(false);
     if (info) {
-      onToast(`发现新版本 ${info.version}`);
-      onOpenUrl(info.apk.url);
+      onToast(`发现新版本 ${info.version}，正在下载…`);
+      apkDownload.download(info.apk.url, info.apk.name);
     } else {
       onToast('当前已是最新版本');
     }

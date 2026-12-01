@@ -8,6 +8,7 @@ android/app/*.jks
 android/app/*.keystore
 android/key.properties
 .github-token
+.ssh-keys/
 
 # Capacitor 生成物
 android/app/src/main/assets/public/
@@ -21,6 +22,7 @@ reports/*.jpg
 reports/gh-latest.json
 reports/online-latest.json
 reports/health-report.md
+reports/final-online.json
 !reports/final-today.png
 !reports/final-settings.png
 !reports/final-detail.png

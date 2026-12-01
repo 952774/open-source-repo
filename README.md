@@ -9,7 +9,9 @@
 - **交互**：iOS 式 push/pop 页面转场、按压缩放反馈、触觉反馈（Capacitor Haptics）、弹簧动画
 - **适配**：手机 320–430px、平板/折叠屏居中 560px、刘海屏 safe-area、物理返回键 pop 页面栈
 - **设置**：完整设置页 —— 主题三态、检查 ToolArk 版本、检查收录应用更新（GitHub Releases 真实数据 + 30 分钟缓存）、清除缓存
-- **详情**：「获取」直达 GitHub Releases 下载页，「检查更新」查看该应用最新版本
+- **详情**：「获取」应用内下载 APK 并调起安装（不再跳网页），「检查更新」查看该应用最新版本
+- **下载**：原生 `DownloadPlugin`（HttpURLConnection + FileProvider）实现应用内下载/安装，实时进度、可取消、安装权限引导；无 APK 资产的项目才回退 Releases 页
+- **升级**：更新弹窗分段展示更新内容，「立即升级」应用内下载安装，设置页也可手动检查
 
 ## 数据来源（不编造）
 
@@ -66,7 +68,7 @@ export TOOLARK_KEYSTORE_PASS=...
 export TOOLARK_KEY_PASS=...
 
 # 3. 一键发布（构建 → 生成清单 → 创建 Release → 上传）
-python scripts/release.py --version 1.0.0 --notes-file RELEASE_NOTES_1.0.0.md
+python scripts/release.py --version 1.0.1 --notes-file RELEASE_NOTES_1.0.1.md
 ```
 
 脚本会校验 package.json 版本号、构建签名 APK、生成 `latest-android.json`（含 gh-proxy 镜像地址 + SHA256 + 纯文本更新说明），最后创建 Release 上传。同名 Release 已存在会先删后重建。
@@ -116,7 +118,11 @@ src/
   data/apps.ts               应用数据模型、分类、中文名映射、搜索
   data/apps-raw.json         GitHub API 验真后的真实仓库元数据
   data/shots-raw.json        README 真实截图
-android/                     Capacitor 原生工程（签名 / 沉浸式状态栏 / 物理返回键）
+  lib/apkDownload.ts         应用内下载/安装状态管理
+  lib/download.ts            APK 直链解析（GitHub API + 镜像）
+  components/DownloadSheet.tsx  下载进度浮层
+  components/UpdateDialog.tsx   升级弹窗（带更新内容）
+android/                     Capacitor 原生工程（DownloadPlugin 下载安装 / 签名 / 沉浸式状态栏 / 物理返回键）
 scripts/
   fetch-apps.mjs             应用清单拉取与验真
   fetch-shots.mjs            截图抓取
@@ -129,7 +135,7 @@ reports/                     UI 预览截图
 
 ## 说明
 
-- 点击「获取」跳转对应 GitHub 仓库页下载安装，不在应用内静默安装第三方 APK
+- 点击「获取」在应用内下载 APK 并调起系统安装界面，不静默安装；无 APK 资产的项目才回退其 Releases 页
 - 应用图标沿用桌面端 ToolArk 品牌图（盾牌 + 公文包），由 `scripts/gen-icons.mjs` 生成各密度 mipmap
 - 应用版权归各自作者所有，本项目仅做聚合展示
 - 当前签名为开源演示用途的自签名证书，正式分发建议替换为你自己的密钥

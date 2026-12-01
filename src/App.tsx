@@ -6,6 +6,8 @@ import { AppStateContext, useAppState } from './lib/appState';
 import { getFavorites, toggleFavorite as toggleFav } from './lib/favorites';
 import { detectInstalled } from './lib/installed';
 import { resolveDownloadUrl } from './lib/download';
+import { apkDownload } from './lib/apkDownload';
+import DownloadSheet from './components/DownloadSheet';
 
 type TabId = 'today' | 'apps' | 'search' | 'profile';
 
@@ -512,8 +514,15 @@ export default function App() {
   const getApp = async (a: AppItem) => {
     show(`正在查找 ${a.name} 的下载地址…`);
     const url = await resolveDownloadUrl(a);
-    show(url.endsWith('.apk') ? `正在打开 ${a.name} 的 APK 下载…` : `正在打开 ${a.name} 的下载页…`);
-    openExternal(url);
+    if (/\.apk($|\?)/i.test(url)) {
+      // 有 APK 直链：应用内下载 + 安装
+      const name = url.split('/').pop()?.split('?')[0] || `${a.id}.apk`;
+      apkDownload.download(url, name);
+    } else {
+      // 没有 APK asset：只能跳 Releases 页让用户自己选
+      show(`该项目未提供 APK 直链，正在打开下载页…`);
+      openExternal(url);
+    }
   };
   const switchTab = (t: TabId) => { haptic(); setTab(t); };
 
@@ -555,6 +564,7 @@ export default function App() {
 
       {msg && <div className="toast">{msg}</div>}
       <UpdateDialog onOpenUrl={openExternal} />
+      <DownloadSheet />
     </div>
     </AppStateContext.Provider>
   );

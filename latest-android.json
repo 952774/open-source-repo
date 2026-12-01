@@ -1,12 +1,12 @@
 {
-  "version": "1.0.0",
-  "notes": "ToolArk Android v1.0.0\n\nToolArk 工具方舟首次登陆 Android。把桌面端的分类体系整套搬过来，应用清单全部换成 GitHub 上的真实开源 Android 应用。\n\n▍加：14 个分类 · 69 款开源应用（93 条分类条目）\n\n沿用桌面端 14 个分类（开发效率 / 系统增强 / 桌面美化 / 远程互联 / 效率办公 / 媒体处理 / 网络下载 / 设计创作 / 安全隐私 / 社交沟通 / 影音娱乐 / 游戏工具 / AI 工具 / AI 增强）。\n清单由 GitHub API 逐条验真生成，404、镜像仓库、非应用类项目一律剔除；star / 许可证 / 更新时间均取自仓库真实数据。\n\n▍加：iOS App Store 风格界面\n\n大标题导航、编辑推荐大卡、分类横滑胶囊、热门排行榜、详情页截图横滑，配液态玻璃材质（半透明 + 高饱和模糊 + 内高光）与明暗双主题。\n\n▍加：iOS 式交互与机型适配\n\npush/pop 页面转场、按压缩放反馈、触觉反馈、物理返回键逐层退出；适配 320–430px 手机、平板与折叠屏（居中 560px）、刘海屏安全区与沉浸式状态栏。\n\n▍加：真实应用截图与自动更新\n\n43 个仓库从项目 README 提取了 99 张真实界面截图（走 gh-proxy 镜像，国内可达）；应用启动自动检查新版本，发现更新弹窗提示跳转 Release 页。\n\n▍加：完整设置页\n\n主题三态（跟随系统 / 浅色 / 深色）、检查 ToolArk 自身版本、批量检查收录应用的 GitHub Releases 新版本（30 分钟缓存避免限流）、清除缓存、关于。详情页提供「检查更新」直达该应用 Releases 页。\n\n▍改：iOS 27 液态玻璃质感\n\n多层流动光晕背景、镜面高光边缘、高饱和模糊、玻璃质感按钮与图标，配合弹簧动效；修复设置页排版、Tab 图标对比度、假按钮与空搜索等交互问题。\n\n点击「获取」会打开对应项目的 GitHub Releases 下载页，应用本体不静默安装第三方 APK。",
-  "pub_date": "2026-11-30T04:35:33Z",
+  "version": "1.0.1",
+  "notes": "ToolArk Android v1.0.1\n\n▍改：应用内直接下载安装\n\n点击「获取」或「立即升级」后，直接在应用内下载 APK 并调起系统安装界面，不再跳转 GitHub 网页。下载过程显示实时进度，支持取消。\n\n▍改：升级提示带更新内容\n\n发现新版本时弹窗分段展示本次更新说明，小节标题加粗，一眼看清改了什么。点击「立即升级」即可应用内完成更新。\n\n▍改：安装权限引导\n\nAndroid 8+ 首次安装需授权「安装未知应用」。下载完成后若未授权，会弹出引导页，授权后可继续安装，不会白下载。\n\n▍说明\n\n· 部分开源项目未在 Release 中提供 APK 资产，点击「获取」仍会跳转该项目 Releases 页（无法直链下载）。\n· 应用本体更新与第三方应用下载均走 gh-proxy 国内镜像，速度更稳。\n· 当前签名为演示自签名证书，正式分发建议替换为你自己的密钥。",
+  "pub_date": "2026-12-01T04:55:51Z",
   "platform": "android",
   "apk": {
-    "name": "ToolArk_Android_1.0.0.apk",
-    "size": 3155213,
-    "sha256": "c293e37a872d0156d03cb9ba948c83d3d2c88741a711b6b5233624a4449ba491",
-    "url": "https://gh-proxy.com/https://github.com/952774/open-source-repo/releases/download/android-v1.0.0/ToolArk_Android_1.0.0.apk"
+    "name": "ToolArk_Android_1.0.1.apk",
+    "size": 3317201,
+    "sha256": "7e82e24717989e0e4c5a7fe9c328a6c412ce0d34655e50bd53c1341d047490a2",
+    "url": "https://gh-proxy.com/https://github.com/952774/open-source-repo/releases/download/android-v1.0.1/ToolArk_Android_1.0.1.apk"
   }
 }

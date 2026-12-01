@@ -1,7 +1,16 @@
 import { useEffect, useState } from 'react';
 import { checkUpdate, dismissVersion, isDismissed, CURRENT_VERSION, type UpdateInfo } from '../lib/updater';
+import { apkDownload } from '../lib/apkDownload';
 
-/** iOS 风格更新提示：半透明背景 + 弹簧弹出 + 毛玻璃卡片 */
+/** 把纯文本更新说明按空行切成段落，保留 ▍小节标题 */
+function parseNotes(notes: string): string[] {
+  return notes
+    .split(/\n\s*\n/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+/** iOS 风格更新提示：半透明背景 + 弹簧弹出 + 毛玻璃卡片 + 分段更新内容 */
 export default function UpdateDialog({ onOpenUrl }: { onOpenUrl: (url: string) => void }) {
   const [info, setInfo] = useState<UpdateInfo | null>(null);
   const [visible, setVisible] = useState(false);
@@ -25,7 +34,15 @@ export default function UpdateDialog({ onOpenUrl }: { onOpenUrl: (url: string) =
     setTimeout(() => setInfo(null), 280);
   };
 
+  const upgrade = () => {
+    if (!info) return;
+    close();
+    // 应用内下载 + 安装；Web 预览降级为打开链接
+    apkDownload.download(info.apk.url, info.apk.name);
+  };
+
   if (!info) return null;
+  const paragraphs = parseNotes(info.notes);
 
   return (
     <div className={`update-mask ${visible ? 'show' : ''}`} onClick={close}>
@@ -33,10 +50,12 @@ export default function UpdateDialog({ onOpenUrl }: { onOpenUrl: (url: string) =
         <div className="update-glyph">✨</div>
         <div className="update-title">发现新版本</div>
         <div className="update-version">ToolArk {CURRENT_VERSION} → {info.version}</div>
-        <div className="update-notes">{info.notes}</div>
-        <button className="update-btn" onClick={() => { onOpenUrl(info.apk.url); close(); }}>
-          前往下载
-        </button>
+        <div className="update-notes">
+          {paragraphs.map((p, i) => (
+            <p key={i} className={p.startsWith('▍') ? 'note-section' : ''}>{p}</p>
+          ))}
+        </div>
+        <button className="update-btn" onClick={upgrade}>立即升级</button>
         <button className="update-btn ghost" onClick={close}>稍后再说</button>
       </div>
     </div>
