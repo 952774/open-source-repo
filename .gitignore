@@ -5,6 +5,7 @@ dist/
 
 # 签名密钥绝不入库（泄露等于把应用签名权交出去）
 android/app/*.jks
+android/app/keystore.properties
 android/app/*.keystore
 android/key.properties
 .github-token
@@ -29,3 +30,8 @@ reports/final-online.json
 !reports/final-apps.png
 
 reports/apps-raw.backup.json
+reports/*.backup*.json
+reports/candidates.json
+reports/*-log*.txt
+reports/oc.json
+reports/online-check.json

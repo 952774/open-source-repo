@@ -10,11 +10,18 @@ def pkgVersion = new groovy.json.JsonSlurper()
 def versionParts = pkgVersion.tokenize('.').collect { it.toInteger() }
 def appVersionCode = versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
 
-/** 签名：优先环境变量（CI），其次本地 key.properties（gitignore），都没有则 release 不签名 */
-def keystoreFile = System.getenv('TOOLARK_KEYSTORE') ?: rootProject.file('app/toolark-release.jks').path
-def keystorePass = System.getenv('TOOLARK_KEYSTORE_PASS') ?: ''
-def signingKeyAlias = System.getenv('TOOLARK_KEY_ALIAS') ?: 'toolark'
-def keyPass = System.getenv('TOOLARK_KEY_PASS') ?: ''
+/** 签名：优先环境变量（CI），其次本地 app/keystore.properties（gitignore），都没有则 release 不签名 */
+def keystoreProps = new Properties()
+def keystorePropsFile = project.file('keystore.properties')
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+def keystoreFile = System.getenv('TOOLARK_KEYSTORE')
+    ?: (keystoreProps['storeFile'] ? project.file(keystoreProps['storeFile']).path
+        : rootProject.file('app/toolark-release.jks').path)
+def keystorePass = System.getenv('TOOLARK_KEYSTORE_PASS') ?: (keystoreProps['storePassword'] ?: '')
+def signingKeyAlias = System.getenv('TOOLARK_KEY_ALIAS') ?: (keystoreProps['keyAlias'] ?: 'toolark')
+def keyPass = System.getenv('TOOLARK_KEY_PASS') ?: (keystoreProps['keyPassword'] ?: '')
 def hasSigning = keystorePass && file(keystoreFile).exists()
 
 android {

@@ -64,8 +64,11 @@ def check_data() -> list[str]:
                 problems.append(f"stars 异常：{item.get('fullName')}")
     unique = len({a.get("fullName") for items in raw.values() for a in items})
     print(f"apps: {total} 条分类条目 / {unique} 款唯一应用，{len(raw)} 个分类")
-    if unique >= total:
-        problems.append("全量条目与唯一应用数相同，去重逻辑可能失效")
+    # 每个应用应只归一个主分类：条目数必须等于唯一数
+    if unique < total:
+        problems.append(f"存在 {total - unique} 条跨分类重复，每款应用应只归一个主分类")
+    if unique < 150:
+        problems.append(f"应用总数仅 {unique}，低于 200 目标")
     if len(raw) != 14:
         problems.append(f"分类数应为 14，实际 {len(raw)}")
 

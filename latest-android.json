@@ -1,12 +1,12 @@
 {
-  "version": "1.0.2",
-  "notes": "ToolArk Android v1.0.2\n\n▍新：真实应用图标\n\n全站换成应用的真实图标，不再用 emoji 占位。69 款应用里 63 款已抓取到官方图标（其余保持占位）。\n\n▍新：拼音搜索\n\n搜索框现在认拼音首字母：输 zd 找「终端」，wjgl 找「文件管理」，bj 找「笔记」。同时支持直接搜分类名（如「远程互联」「开发效率」）。\n\n▍改：装完立刻显示「已安装」\n\n从系统安装界面返回应用时自动重新检测，不用重启就能看到「已安装」和「打开」按钮。\n\n▍加固：下载更安全、更稳\n\n· 升级包下载后校验 SHA-256，不匹配直接阻止安装，防止镜像返回被篡改的文件\n· 下载中重复点击不再触发，避免并发写坏文件\n· 主镜像失败时自动切换备用镜像（gh-proxy → ghfast → 直连），不再单点全挂\n\n▍数据\n\n应用星标数与最后更新日期已刷新到最新，排行榜会反映真实热度。",
-  "pub_date": "2026-12-01T10:36:39Z",
+  "version": "1.1.0",
+  "notes": "ToolArk Android v1.1.0\n\n▍修：应用内下载报「插件未实现」\n\n上一版自定义插件注册时机不对（在 Bridge 初始化之后才注册），导致真机上点「获取」直接报错。已修正为启动前注册，下载与安装恢复正常。\n\n▍新：应用扩充到 200 款\n\n从 GitHub 按星标与近期活跃度筛选精品开源 Android 应用，覆盖开发、系统、办公、影音、游戏、AI 等 14 个分类。每款都经真实 API 校验，无占位数据。\n\n▍改：每款应用只归一个分类\n\n修正了此前同一应用出现在多个分类（如 Krita 同时在美化/影音/设计）、以及分类误挂的问题。现在 200 条数据 = 200 款应用，无重复。\n\n▍改：正式签名\n\n换成 RSA 4096、有效期 30 年的正式签名证书，不再使用演示自签。\n\n⚠️ 因签名变更，本版无法直接覆盖安装旧版本，请先卸载旧版再安装。\n\n▍其他\n\n· 补齐 237 条中文名映射，200 款应用全部有中文显示名\n· 176 款应用使用真实图标，其余回退分类图标\n· 星标数与更新日期同步至最新",
+  "pub_date": "2026-12-01T11:18:23Z",
   "platform": "android",
   "apk": {
-    "name": "ToolArk_Android_1.0.2.apk",
-    "size": 3403639,
-    "sha256": "cc838fa643fb835ada8c4db8038e13825a0a68c338c53de11cd7a965b35044ca",
-    "url": "https://gh-proxy.com/https://github.com/952774/open-source-repo/releases/download/android-v1.0.2/ToolArk_Android_1.0.2.apk"
+    "name": "ToolArk_Android_1.1.0.apk",
+    "size": 3504648,
+    "sha256": "525818566da61d1fa816d12c152100081000d35052594ca446fb4b8cbca575e4",
+    "url": "https://gh-proxy.com/https://github.com/952774/open-source-repo/releases/download/android-v1.1.0/ToolArk_Android_1.1.0.apk"
   }
 }

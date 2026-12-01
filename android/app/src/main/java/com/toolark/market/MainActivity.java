@@ -23,11 +23,15 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(android.os.Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        applyImmersiveStatusBar();
+        // 自定义插件必须在 super.onCreate() 之前注册：
+        // BridgeActivity.onCreate 内部就会创建 Bridge 并读取已注册插件，
+        // 之后再 registerPlugin 不会生效（表现为 "plugin is not implemented"）。
         registerPlugin(NavigationPlugin.class);
         registerPlugin(AppsPlugin.class);
         registerPlugin(DownloadPlugin.class);
+
+        super.onCreate(savedInstanceState);
+        applyImmersiveStatusBar();
     }
 
     @Override
