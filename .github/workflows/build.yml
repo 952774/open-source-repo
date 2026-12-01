@@ -69,6 +69,30 @@ jobs:
           done
           exit 1
 
+      # Maven Central 对 CI 共享 IP 常返回 429，加镜像与本地缓存兜底
+      - name: Configure Gradle mirrors
+        run: |
+          mkdir -p ~/.gradle
+          cat > ~/.gradle/init.gradle << 'GRADLE'
+          allprojects {
+              buildscript {
+                  repositories {
+                      maven { url 'https://maven.aliyun.com/repository/google' }
+                      maven { url 'https://maven.aliyun.com/repository/public' }
+                      maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+                      google()
+                      mavenCentral()
+                  }
+              }
+              repositories {
+                  maven { url 'https://maven.aliyun.com/repository/google' }
+                  maven { url 'https://maven.aliyun.com/repository/public' }
+                  google()
+                  mavenCentral()
+              }
+          }
+          GRADLE
+
       # 用临时调试密钥构建，验证 Android 工程可打包（不泄露正式签名）
       - name: Generate CI keystore
         run: |
@@ -84,7 +108,16 @@ jobs:
           TOOLARK_KEYSTORE_PASS: cipass123
           TOOLARK_KEY_ALIAS: ci
           TOOLARK_KEY_PASS: cipass123
-        run: ./gradlew assembleRelease --no-daemon
+        run: |
+          # 依赖下载偶发 429/超时，最多重试 3 次
+          for i in 1 2 3; do
+            if ./gradlew assembleRelease --no-daemon; then
+              exit 0
+            fi
+            echo "构建第 $i 次失败，30 秒后重试…"
+            sleep 30
+          done
+          exit 1
 
       - name: Verify APK produced
         run: |
