@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { APPS, CATEGORIES } from '../data/apps';
-import { checkAppUpdates, clearUpdateCache, CHECK_LIMIT, type AppUpdateResult, type UpdateCheckSummary } from '../lib/appUpdate';
+import { clearUpdateCache } from '../lib/appUpdate';
+import { clearUpdateCache as clearAppUpdatesCache } from '../lib/appUpdates';
 import { CURRENT_VERSION, checkUpdate } from '../lib/updater';
-import { apkDownload } from '../lib/apkDownload';
+import { downloads } from '../lib/apkDownload';
+import { getErrorLog, clearErrorLog, type ErrEntry } from '../lib/errorLog';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 
@@ -11,58 +13,20 @@ interface Props {
   onThemeMode: (m: ThemeMode) => void;
   onOpenUrl: (url: string) => void;
   onToast: (msg: string) => void;
+  onGoUpdates: () => void;
+  onGoDownloads: () => void;
 }
 
 /** iOS 设置页风格：分组列表 + 玻璃卡片 */
-export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToast }: Props) {
-  const [checking, setChecking] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [results, setResults] = useState<AppUpdateResult[] | null>(null);
-  const [summary, setSummary] = useState<UpdateCheckSummary | null>(null);
+export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToast, onGoUpdates, onGoDownloads }: Props) {
+  const [errOpen, setErrOpen] = useState(false);
+  const [errList, setErrList] = useState<ErrEntry[]>([]);
   const [selfChecking, setSelfChecking] = useState(false);
 
   const unique = useMemo(() => {
     const seen = new Set<string>();
     return APPS.filter(a => { if (seen.has(a.fullName)) return false; seen.add(a.fullName); return true; });
   }, []);
-
-  const newerCount = results?.filter(r => r.newer).length ?? 0;
-  const releaseCount = results?.filter(r => r.hasRelease).length ?? 0;
-
-  useEffect(() => {
-    try {
-      const s = localStorage.getItem('toolark-app-update-cache');
-      if (s) setResults(Object.values((JSON.parse(s) as { data: Record<string, AppUpdateResult> }).data));
-    } catch { /* 忽略 */ }
-  }, []);
-
-  const runCheck = async () => {
-    if (checking) return;
-    setChecking(true);
-    setProgress(0);
-    onToast('正在检查收录应用的新版本…');
-    try {
-      const s = await checkAppUpdates(unique.slice(0, CHECK_LIMIT), '', (done, total) => setProgress(Math.round(done / total * 100)));
-      setResults(s.results);
-      setSummary(s);
-      // 如实反馈：有新版本 / 全部失败 / 部分失败 / 干净
-      if (s.checked === 0) {
-        onToast('没有可检查的应用');
-      } else if (s.rateLimited && s.errors === s.checked) {
-        onToast(`GitHub API 限流（抽查 ${s.checked} 款全部失败），请稍后再试`);
-      } else if (s.newer > 0) {
-        onToast(`抽查 ${s.checked} 款，发现 ${s.newer} 款有新版本${s.errors ? `，${s.errors} 款检查失败` : ''}`);
-      } else if (s.errors > 0) {
-        onToast(`抽查 ${s.checked} 款：${s.errors} 款失败，其余暂无新版本`);
-      } else {
-        onToast(`已抽查 ${s.checked} 款，暂无新版本`);
-      }
-    } catch {
-      onToast('检查失败，请稍后重试');
-    } finally {
-      setChecking(false);
-    }
-  };
 
   const runSelfUpdate = async () => {
     if (selfChecking) return;
@@ -71,16 +35,18 @@ export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToas
     setSelfChecking(false);
     if (info) {
       onToast(`发现新版本 ${info.version}，正在下载…`);
-      apkDownload.download(info.apk.url, info.apk.name, info.apk.sha256);
+      downloads.enqueue({
+        appId: 'self', appName: '工具方舟', url: info.apk.url,
+        fileName: info.apk.name, version: info.version, expectedSha256: info.apk.sha256,
+      });
     } else {
       onToast('当前已是最新版本');
     }
   };
 
   const clearCache = () => {
-    clearUpdateCache();
-    setResults(null);
-    setSummary(null);
+    clearUpdateCache();       // 旧的全量抽查缓存
+    clearAppUpdatesCache();   // 已安装应用更新缓存
     onToast('缓存已清除');
   };
 
@@ -123,25 +89,21 @@ export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToas
           <span className="settings-value">v{CURRENT_VERSION}</span>
           <span className="settings-chevron">›</span>
         </button>
-        <button className="settings-row" onClick={runCheck} disabled={checking}>
+        <button className="settings-row" onClick={onGoUpdates}>
           <span className="settings-ic" style={{ background: '#34c759' }}>🔄</span>
-          <span className="settings-label">{checking ? `检查中 ${progress}%` : `抽查 ${CHECK_LIMIT} 款应用更新`}</span>
-          {newerCount > 0 && <span className="settings-badge">{newerCount} 个更新</span>}
+          <span className="settings-label">已安装应用更新</span>
           <span className="settings-chevron">›</span>
         </button>
-        {results && (
-          <div className="settings-result">
-            {summary
-              ? `抽查 ${summary.checked}/${unique.length} 款 · ${releaseCount} 款有 Release · ${summary.newer} 款可更新${summary.errors ? ` · ${summary.errors} 款失败${summary.rateLimited ? '（API 限流）' : ''}` : ''}`
-              : `缓存 ${results.length} 款结果 · ${releaseCount} 款有 Release · ${newerCount} 款可更新`}
-          </div>
-        )}
-        {checking && <div className="settings-progress"><div style={{ width: `${progress}%` }} /></div>}
       </div>
 
       {/* 数据 */}
       <div className="settings-section-title">数据</div>
       <div className="settings-group glass-card">
+        <button className="settings-row" onClick={onGoDownloads}>
+          <span className="settings-ic" style={{ background: '#007aff' }}>⬇️</span>
+          <span className="settings-label">下载记录</span>
+          <span className="settings-chevron">›</span>
+        </button>
         <button className="settings-row" onClick={clearCache}>
           <span className="settings-ic" style={{ background: '#ff9500' }}>🧹</span>
           <span className="settings-label">清除检查缓存</span>
@@ -167,9 +129,36 @@ export default function SettingsPage({ themeMode, onThemeMode, onOpenUrl, onToas
           <span className="settings-label">版本</span>
           <span className="settings-value">v{CURRENT_VERSION}</span>
         </div>
+        <button className="settings-row" onClick={() => { setErrList(getErrorLog()); setErrOpen(v => !v); }}>
+          <span className="settings-ic" style={{ background: '#ff3b30' }}>🐞</span>
+          <span className="settings-label">错误日志</span>
+          <span className="settings-value">{errList.length || getErrorLog().length} 条</span>
+          <span className="settings-chevron">{errOpen ? '⌄' : '›'}</span>
+        </button>
+        {errOpen && (
+          <div className="err-panel">
+            {errList.length === 0 && <div className="err-empty">没有错误记录，一切正常</div>}
+            {errList.map((e, i) => (
+              <div key={i} className="err-item">
+                <div className="err-head"><span>{e.type}</span><span>{e.time}</span></div>
+                <div className="err-msg">{e.message}</div>
+                {e.stack && <div className="err-stack">{e.stack}</div>}
+              </div>
+            ))}
+            {errList.length > 0 && (
+              <div className="err-actions">
+                <button onClick={() => {
+                  const text = errList.map(e => `[${e.time}] ${e.type}\n${e.message}\n${e.stack || ''}`).join('\n\n');
+                  navigator.clipboard?.writeText(text).then(() => onToast('已复制到剪贴板')).catch(() => onToast('复制失败'));
+                }}>复制全部</button>
+                <button onClick={() => { clearErrorLog(); setErrList([]); onToast('已清空'); }}>清空</button>
+              </div>
+            )}
+          </div>
+        )}
         <div className="settings-about">
           所有应用均来自 GitHub 开源仓库，版权归各自作者所有。<br />
-          点击「获取」跳转至项目页下载安装，本应用不静默安装第三方 APK。
+          点击「获取」在应用内下载并调起系统安装界面，不静默安装。
         </div>
       </div>
     </div>

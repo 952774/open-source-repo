@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { checkUpdate, dismissVersion, isDismissed, CURRENT_VERSION, type UpdateInfo } from '../lib/updater';
-import { apkDownload } from '../lib/apkDownload';
+import { downloads } from '../lib/apkDownload';
 
 /** 把纯文本更新说明按空行切成段落，保留 ▍小节标题 */
 function parseNotes(notes: string): string[] {
@@ -37,8 +37,15 @@ export default function UpdateDialog({ onOpenUrl }: { onOpenUrl: (url: string) =
   const upgrade = () => {
     if (!info) return;
     close();
-    // 应用内下载 + 安装；清单里有 SHA-256，安装前校验防篡改
-    apkDownload.download(info.apk.url, info.apk.name, info.apk.sha256);
+    // 进下载队列；清单里有 SHA-256，安装前校验防篡改
+    downloads.enqueue({
+      appId: 'self',
+      appName: '工具方舟',
+      url: info.apk.url,
+      fileName: info.apk.name,
+      version: info.version,
+      expectedSha256: info.apk.sha256,
+    });
   };
 
   if (!info) return null;

@@ -50,6 +50,35 @@ public class AppsPlugin extends Plugin {
         call.resolve(ret);
     }
 
+    /**
+     * 返回本机已安装应用的「包名 + 显示名」。
+     * 显示名用于和清单里的中英文名做匹配——很多开源项目没有 F-Droid 链接，
+     * 拿不到包名，只能靠名称对齐，否则用户装了也显示「获取」。
+     */
+    @PluginMethod
+    public void getInstalledApps(PluginCall call) {
+        JSArray apps = new JSArray();
+        try {
+            PackageManager pm = getContext().getPackageManager();
+            java.util.List<PackageInfo> list = pm.getInstalledPackages(0);
+            for (PackageInfo info : list) {
+                try {
+                    String label = String.valueOf(info.applicationInfo.loadLabel(pm));
+                    JSObject o = new JSObject();
+                    o.put("packageName", info.packageName);
+                    o.put("label", label);
+                    apps.put(o);
+                } catch (Exception ignored) { /* 单个应用取标签失败不影响整体 */ }
+            }
+        } catch (Exception e) {
+            call.reject("无法读取已安装应用：" + e.getMessage());
+            return;
+        }
+        JSObject ret = new JSObject();
+        ret.put("apps", apps);
+        call.resolve(ret);
+    }
+
     private boolean isPackageInstalled(String packageName) {
         try {
             PackageManager pm = getContext().getPackageManager();

@@ -774,77 +774,6 @@ img { display: block; }
   to { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
 
-/* ---------- 应用内下载浮层 ---------- */
-.download-mask {
-  position: absolute;
-  inset: 0;
-  z-index: 300;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, .42);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  animation: fade-in .2s var(--ease);
-}
-.download-sheet {
-  width: 100%;
-  max-width: 340px;
-  padding: 22px 20px 18px;
-  border-radius: 22px;
-  text-align: center;
-  background: var(--card);
-  border: .5px solid var(--glass-edge);
-  box-shadow: var(--glass-shadow);
-  animation: alert-in .32s var(--spring);
-}
-.download-icon { font-size: 38px; line-height: 1; margin-bottom: 10px; }
-.download-title { font-size: 17px; font-weight: 700; }
-.download-name {
-  font-size: 12px;
-  color: var(--ink-3);
-  margin-top: 5px;
-  word-break: break-all;
-  max-height: 34px;
-  overflow: hidden;
-}
-.download-bar {
-  height: 7px;
-  border-radius: 4px;
-  background: rgba(118, 118, 128, .2);
-  overflow: hidden;
-  margin-top: 18px;
-}
-.download-bar > div {
-  height: 100%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #0a84ff, #5e5ce6);
-  transition: width .15s linear;
-}
-.download-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: var(--ink-3);
-  margin-top: 8px;
-}
-.download-error {
-  font-size: 12px;
-  color: var(--ios-red);
-  margin-top: 14px;
-  line-height: 1.5;
-}
-.download-cancel {
-  margin-top: 18px;
-  width: 100%;
-  height: 40px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ios-blue);
-  background: rgba(0, 122, 255, .1);
-}
-
 /* ---------- 收藏 / 已安装标记 ---------- */
 .installed-badge {
   display: inline-block;
@@ -1074,4 +1003,246 @@ img { display: block; }
 /* 降低动效偏好 */
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- 通用页头 ---------- */
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px 14px;
+  min-height: 34px;
+}
+.page-title { font-size: 26px; font-weight: 800; letter-spacing: -.4px; flex: 1; }
+.head-action {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ios-blue);
+  background: none;
+  padding: 4px 2px;
+  min-width: 48px;
+  text-align: right;
+}
+.head-action:disabled { color: var(--ink-3); }
+.head-back {
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ios-blue);
+  background: none;
+  padding: 0 6px 0 0;
+  margin-top: -4px;
+}
+
+/* ---------- 下载管理页 ---------- */
+.overlay-page > .page {
+  inset: 0;
+}
+.overlay-page {
+  position: absolute;
+  inset: 0;
+  z-index: 260;
+  background: var(--bg);
+  animation: page-in .26s var(--ease);
+}
+@keyframes page-in { from { transform: translateX(14px); opacity: .5; } to { transform: none; opacity: 1; } }
+
+.dl-list { display: flex; flex-direction: column; gap: 8px; padding: 0 20px; }
+.dl-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--r-card);
+  background: var(--card);
+  border: .5px solid var(--glass-edge);
+}
+.dl-icon {
+  width: 44px; height: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+}
+.dl-icon img { width: 100%; height: 100%; object-fit: contain; }
+.dl-main { flex: 1; min-width: 0; }
+.dl-top { display: flex; align-items: center; gap: 8px; }
+.dl-name {
+  font-size: 14px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dl-status { font-size: 11px; color: var(--ink-3); flex: 0 0 auto; }
+.dl-status.downloading { color: var(--ios-blue); }
+.dl-status.done { color: var(--ios-green); }
+.dl-status.error { color: var(--ios-red); }
+.dl-status.needPermission { color: var(--ios-orange, #ff9500); }
+.dl-bar {
+  height: 5px; border-radius: 3px;
+  background: rgba(118,118,128,.2);
+  overflow: hidden; margin-top: 7px;
+}
+.dl-bar > div {
+  height: 100%;
+  background: linear-gradient(90deg, #0a84ff, #5e5ce6);
+  border-radius: 3px;
+  transition: width .15s linear;
+}
+.dl-meta {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--ink-3); margin-top: 5px;
+}
+.dl-error { font-size: 11px; color: var(--ios-red); margin-top: 5px; line-height: 1.4; }
+.dl-actions { display: flex; flex-direction: column; gap: 5px; flex: 0 0 auto; }
+.dl-btn {
+  font-size: 12px; font-weight: 600;
+  color: var(--ios-blue);
+  background: rgba(0,122,255,.1);
+  padding: 5px 10px; border-radius: 8px;
+}
+.dl-btn.primary { background: var(--ios-blue); color: #fff; }
+.dl-btn.ghost { color: var(--ink-3); background: rgba(118,118,128,.12); }
+
+/* ---------- 迷你下载条 ---------- */
+.mini-dl {
+  position: absolute;
+  left: 12px; right: 12px;
+  bottom: calc(var(--tab-h) + var(--safe-bottom) + 10px);
+  z-index: 240;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  border: .5px solid var(--glass-edge);
+  box-shadow: 0 8px 24px -8px rgba(0,0,0,.3);
+  text-align: left;
+  animation: mini-in .28s var(--spring);
+}
+@keyframes mini-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+.mini-dl-icon {
+  width: 34px; height: 34px; flex: 0 0 34px;
+  border-radius: 9px; background: #fff;
+  display: grid; place-items: center; overflow: hidden; font-size: 16px;
+}
+.mini-dl-icon img { width: 100%; height: 100%; object-fit: contain; }
+.mini-dl-main { flex: 1; min-width: 0; }
+.mini-dl-top { display: flex; justify-content: space-between; gap: 8px; }
+.mini-dl-name { font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-dl-pct { font-size: 11px; color: var(--ios-blue); font-weight: 600; flex: 0 0 auto; }
+.mini-dl-bar { height: 4px; border-radius: 2px; background: rgba(118,118,128,.22); overflow: hidden; margin-top: 5px; }
+.mini-dl-bar > div { height: 100%; border-radius: 2px; background: linear-gradient(90deg,#0a84ff,#5e5ce6); transition: width .15s linear; }
+.mini-dl-sub { font-size: 10px; color: var(--ink-3); margin-top: 3px; }
+
+/* ---------- 更新页 ---------- */
+.up-list { display: flex; flex-direction: column; gap: 8px; padding: 0 20px; }
+.up-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-card);
+  background: var(--card);
+  border: .5px solid var(--glass-edge);
+}
+.up-icon {
+  width: 44px; height: 44px; flex: 0 0 44px;
+  border-radius: 12px; background: #fff;
+  display: grid; place-items: center; overflow: hidden;
+  font-size: 20px; padding: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+}
+.up-icon img { width: 100%; height: 100%; object-fit: contain; }
+.up-main { flex: 1; min-width: 0; }
+.up-name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.up-ver { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.up-btn {
+  font-size: 12.5px; font-weight: 700;
+  color: #fff; background: var(--ios-blue);
+  padding: 6px 14px; border-radius: 15px;
+  flex: 0 0 auto;
+}
+.up-badge { font-size: 11px; color: var(--ios-green); font-weight: 600; flex: 0 0 auto; }
+
+/* ---------- 崩溃兜底页 ---------- */
+.crash {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px; padding: 32px;
+  background: var(--bg); z-index: 400;
+}
+.crash-glyph { font-size: 46px; }
+.crash-title { font-size: 18px; font-weight: 700; }
+.crash-msg {
+  font-size: 12px; color: var(--ink-3);
+  text-align: center; line-height: 1.5;
+  max-height: 120px; overflow: auto;
+  word-break: break-all;
+}
+.crash-btn {
+  width: 100%; max-width: 260px; height: 42px;
+  border-radius: 12px; font-size: 14px; font-weight: 600;
+  color: #fff; background: var(--ios-blue);
+}
+.crash-btn.ghost { color: var(--ink-2); background: rgba(118,118,128,.14); }
+
+/* ---------- 排序切换 ---------- */
+.sort-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 20px;
+}
+.sort-chip {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: rgba(118,118,128,.12);
+  padding: 6px 13px;
+  border-radius: 14px;
+  transition: all .18s var(--ease);
+}
+.sort-chip.active {
+  color: #fff;
+  background: var(--ios-blue);
+}
+
+/* ---------- 错误日志面板 ---------- */
+.err-panel {
+  padding: 10px 12px 12px;
+  border-top: .5px solid var(--glass-edge);
+  max-height: 320px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.err-empty { font-size: 12.5px; color: var(--ink-3); padding: 6px 0; }
+.err-item {
+  padding: 8px 0;
+  border-bottom: .5px solid var(--glass-edge);
+}
+.err-item:last-of-type { border-bottom: none; }
+.err-head {
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; color: var(--ink-3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.err-msg {
+  font-size: 12px; color: var(--ios-red);
+  margin-top: 3px; word-break: break-all; line-height: 1.45;
+}
+.err-stack {
+  font-size: 10px; color: var(--ink-3);
+  margin-top: 4px; white-space: pre-wrap;
+  word-break: break-all; max-height: 90px; overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.err-actions { display: flex; gap: 8px; margin-top: 10px; }
+.err-actions button {
+  flex: 1; height: 34px; border-radius: 9px;
+  font-size: 12.5px; font-weight: 600;
+  color: var(--ios-blue); background: rgba(0,122,255,.1);
 }

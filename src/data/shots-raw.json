@@ -4,51 +4,161 @@
     "https://gh-proxy.com/https://raw.githubusercontent.com/LibChecker/LibChecker/master/source/tg_group_dark.png#gh-dark-mode-only",
     "https://gh-proxy.com/https://raw.githubusercontent.com/LibChecker/LibChecker/master/source/tg_group_light.png#gh-light-mode-only"
   ],
-  "gsantner/markor": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/gsantner/markor/master/metadata/en-US/phoneScreenshots/99-123.jpg",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/gsantner/markor/master/metadata/en-US/phoneScreenshots/99-456.jpg",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/gsantner/markor/master/doc/assets/todotxt-format-dark.png#gh-dark-mode-only"
+  "CodingGay/BlackDex": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/CodingGay/BlackDex/main/nop_diff.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/CodingGay/BlackDex/main/demonstration.gif"
   ],
   "termux/termux-api": [],
-  "orgzly/orgzly-android": [],
+  "ExTV/Podroid": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ExTV/Podroid/main/docs/screenshots/01-home-idle.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ExTV/Podroid/main/docs/screenshots/02-home-running.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ExTV/Podroid/main/docs/screenshots/03-terminal-fastfetch.png"
+  ],
+  "jonan/ForkHub": [],
+  "DP-Hridayan/aShellYou": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/DP-Hridayan/aShellYou/master/fastlane/metadata/android/en-US/images/phoneScreenshots/01.jpeg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/DP-Hridayan/aShellYou/master/fastlane/metadata/android/en-US/images/phoneScreenshots/02.jpeg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/DP-Hridayan/aShellYou/master/fastlane/metadata/android/en-US/images/phoneScreenshots/03.jpeg"
+  ],
   "Xed-Editor/Xed-Editor": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/Xed-Editor/Xed-Editor/main/fastlane/metadata/android/en-US/images/phoneScreenshots/01.jpg",
     "https://gh-proxy.com/https://raw.githubusercontent.com/Xed-Editor/Xed-Editor/main/fastlane/metadata/android/en-US/images/phoneScreenshots/02.jpg",
     "https://gh-proxy.com/https://raw.githubusercontent.com/Xed-Editor/Xed-Editor/main/fastlane/metadata/android/en-US/images/phoneScreenshots/03.jpg"
   ],
-  "termux/termux-widget": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/termux/termux-widget/master/termux-widget.png"
-  ],
+  "termux/termux-widget": [],
   "topjohnwu/Magisk": [],
+  "gkd-kit/gkd": [
+    "https://e.gkd.li/1e8934c1-2303-4182-9ef2-ad4c46882570",
+    "https://e.gkd.li/01f230d7-9b89-4314-b573-38bd233d22f9",
+    "https://e.gkd.li/dfa0a782-b21e-473a-96e4-eef27773b71b"
+  ],
   "RikkaApps/Shizuku": [],
+  "librepods-org/librepods": [
+    "https://github.com/davdroman.png?size=48",
+    "https://github.com/tedsalmon.png?size=48",
+    "https://github.com/wiless.png?size=48"
+  ],
+  "ReVanced/revanced-manager": [
+    "https://i.ibb.co/9wV3HGF/Git-Hub-Mark-Light.png",
+    "https://gh-proxy.com/https://user-images.githubusercontent.com/13122796/178032563-d4e084b7-244e-4358-af50-26bde6dd4996.png",
+    "https://gh-proxy.com/https://user-images.githubusercontent.com/13122796/178032351-9d9d5619-8ef7-470a-9eec-2744ece54553.png"
+  ],
+  "pppscn/SmsForwarder": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/pppscn/SmsForwarder/main/pic/screenshots.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/pppscn/SmsForwarder/main/pic/SmsForwarder.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/pppscn/SmsForwarder/main/pic/working_principle.png"
+  ],
+  "komi-store/komi-store": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/komi-store/komi-store/main/media-resources/screenshots/mobile/01.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/komi-store/komi-store/main/media-resources/screenshots/mobile/02.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/komi-store/komi-store/main/media-resources/screenshots/mobile/03.jpg"
+  ],
   "tiann/KernelSU": [],
+  "MorpheApp/morphe-manager": [],
   "MuntashirAkon/AppManager": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/MuntashirAkon/AppManager/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/MuntashirAkon/AppManager/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/MuntashirAkon/AppManager/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"
+  ],
+  "AdAway/AdAway": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AdAway/AdAway/master/metadata/en-US/phoneScreenshots/screenshot1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AdAway/AdAway/master/metadata/en-US/phoneScreenshots/screenshot2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AdAway/AdAway/master/metadata/en-US/phoneScreenshots/screenshot3.png"
   ],
   "zhanghai/MaterialFiles": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/zhanghai/MaterialFiles/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/zhanghai/MaterialFiles/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/zhanghai/MaterialFiles/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"
   ],
+  "rddmwmddr/android-ad-cleaner": [
+    "https://github.com/user-attachments/assets/6197911c-7b6d-47eb-a698-107b99865aee",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/rddmwmddr/android-ad-cleaner/main/images/gui-1-connect.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/rddmwmddr/android-ad-cleaner/main/images/gui-3-detect.png"
+  ],
+  "florisboard/florisboard": [],
+  "samolego/Canta": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/samolego/Canta/master/metadata/en-US/images/phoneScreenshots/screenshot-main.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/samolego/Canta/master/metadata/en-US/images/phoneScreenshots/screenshot-search.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/samolego/Canta/master/metadata/en-US/images/phoneScreenshots/screenshot-uninstall-dialog.png"
+  ],
+  "plainhub/plain-app": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/plainhub/plain-app/main/screenshots/app-files.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/plainhub/plain-app/main/screenshots/app-home.webp",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/plainhub/plain-app/main/screenshots/app-music-player.jpg"
+  ],
+  "TeamAmaze/AmazeFileManager": [
+    "https://www.androidfilehost.com/images/afh.png"
+  ],
+  "NeoApplications/Neo-Store": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/NeoApplications/Neo-Store/master/metadata/en-US/images/phoneScreenshots/light.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/NeoApplications/Neo-Store/master/metadata/en-US/images/phoneScreenshots/dark.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/NeoApplications/Neo-Store/master/metadata/en-US/images/phoneScreenshots/black.png"
+  ],
+  "zfdang/Android-Touch-Helper": [],
+  "KernelSU-Next/KernelSU-Next": [],
+  "rumboalla/apkupdater": [
+    "https://github.com/rumboalla/apkupdater/assets/21153554/b5b4943b-e12a-43e2-a056-26d6f06f9bc4",
+    "https://github.com/rumboalla/apkupdater/assets/21153554/c4679c1b-09d4-429d-9160-77d4d33b0a0f",
+    "https://github.com/rumboalla/apkupdater/assets/21153554/7b89c5a6-672c-44e4-836e-e01f51f33591"
+  ],
+  "sameerasw/essentials": [
+    "https://github.com/user-attachments/assets/1402a374-3881-4afc-aff0-269517d0e28f",
+    "https://github.com/user-attachments/assets/b7bf634a-6ea4-4b22-8ccf-09593bf7bbed",
+    "https://github.com/user-attachments/assets/b14e1067-a414-42fd-80c5-6d1f6086ab38"
+  ],
+  "gurecn/YuyanIme": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/gurecn/YuyanIme/master/images/download/github.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/gurecn/YuyanIme/master/images/download/gitee.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/gurecn/YuyanIme/master/images/t9_pinyin.jpg"
+  ],
+  "Nain57/Smart-AutoClicker": [
+    "https://github.com/Nain57/SmartAutoClicker/blob/master/smartautoclicker/src/main/ic_smart_auto_clicker-playstore.png?raw=true"
+  ],
+  "AnySoftKeyboard/AnySoftKeyboard": [],
+  "Julow/Unexpected-Keyboard": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Julow/Unexpected-Keyboard/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Julow/Unexpected-Keyboard/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Julow/Unexpected-Keyboard/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"
+  ],
+  "Cyletix/CyIME": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Cyletix/CyIME/main/docs/images/alipay.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Cyletix/CyIME/main/docs/images/wechat-zanshang.png"
+  ],
   "FossifyOrg/File-Manager": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/File-Manager/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/File-Manager/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/File-Manager/main/fastlane/metadata/android/en-US/images/phoneScreenshots/4_en-US.png"
   ],
+  "Raival-e/Prism-File-Explorer": [],
   "LawnchairLauncher/lawnchair": [],
   "pengchujin/aerial-tv": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/pengchujin/aerial-tv/main/site/img/screensaver-aerial.jpg",
     "https://gh-proxy.com/https://raw.githubusercontent.com/pengchujin/aerial-tv/main/site/img/home.jpg",
     "https://gh-proxy.com/https://raw.githubusercontent.com/pengchujin/aerial-tv/main/site/img/stock-xiaomi.jpg"
   ],
-  "KDE/krita": [],
+  "MM2-0/Kvaesitso": [
+    "https://fdroid.mm20.de/repo/index.png",
+    "https://i18n.mm20.de/widgets/kvaesitso/-/287x66-grey.png"
+  ],
   "muzei/muzei": [
     "https://api.muzei.co/static/hero.jpg"
   ],
   "tanujnotes/Olauncher": [
     "https://repository-images.githubusercontent.com/278638069/db0acb80-661b-11eb-803e-926cae5dccb4"
+  ],
+  "Neamar/KISS": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Neamar/KISS/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Neamar/KISS/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Neamar/KISS/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"
+  ],
+  "iisu-network/iiSU": [
+    "https://github.com/iisu-network/iiSU/blob/main/.github/assets/SingleScreen_Demo.png?raw=true",
+    "https://github.com/iisu-network/iiSU/blob/main/.github/assets/DualScreen_Demo.png?raw=true"
+  ],
+  "Arcticons-Team/Arcticons": [],
+  "OpenLauncherTeam/openlauncher": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/OpenLauncherTeam/openlauncher/master/assets/screenshots.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/OpenLauncherTeam/openlauncher/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
   ],
   "FossifyOrg/Launcher": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Launcher/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png",
@@ -68,8 +178,30 @@
     "https://localsend.org/img/screenshot-pc.webp",
     "https://contrib.rocks/image?repo=localsend/localsend"
   ],
-  "tailscale/tailscale": [],
+  "tonyantony300/dashbeam": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/tonyantony300/dashbeam/main/assets/demo.gif",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/tonyantony300/dashbeam/main/assets/gplay.png",
+    "https://contrib.rocks/image?repo=tonyantony300/dashbeam"
+  ],
+  "H-M-H/Weylus": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/H-M-H/Weylus/master/In_action.gif"
+  ],
+  "thtbee/nectarlink": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/thtbee/nectarlink/main/docs/screenshots/desktop-glass-home.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/thtbee/nectarlink/main/docs/screenshots/desktop-hive-light.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/thtbee/nectarlink/main/docs/screenshots/desktop-hive-dark.png"
+  ],
+  "InukaAsith/TwinDesk": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/mac-screen-window.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/second-screen.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/buttons/get-android.png"
+  ],
   "connectbot/connectbot": [],
+  "andreknieriem/open-headunit": [
+    "https://github.com/user-attachments/assets/579b7b03-23e0-4eda-a05d-c51d28a72113",
+    "https://github.com/user-attachments/assets/6ed31626-480e-404f-ba7a-753b14230a02",
+    "https://github.com/user-attachments/assets/ce67584e-fcf6-4308-b11a-116780df47f7"
+  ],
   "KDE/kdeconnect-android": [],
   "laurent22/joplin": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/laurent22/joplin/dev/Assets/WebsiteAssets/images/home-top-img.png"
@@ -78,16 +210,55 @@
   "ankidroid/Anki-Android": [
     "https://github.com/user-attachments/assets/713d71c5-3dec-4ec4-a3f2-8d28d025a9c6"
   ],
+  "ReadYouApp/ReadYou": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ReadYouApp/ReadYou/main/fastlane/metadata/android/en-US/images/phoneScreenshots/startup.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ReadYouApp/ReadYou/main/fastlane/metadata/android/en-US/images/phoneScreenshots/feeds.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ReadYouApp/ReadYou/main/fastlane/metadata/android/en-US/images/phoneScreenshots/flow.png"
+  ],
+  "gsantner/markor": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/gsantner/markor/master/metadata/en-US/phoneScreenshots/99-123.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/gsantner/markor/master/metadata/en-US/phoneScreenshots/99-456.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/gsantner/markor/master/doc/assets/todotxt-format-dark.png#gh-dark-mode-only"
+  ],
   "tasks/tasks": [],
-  "nextcloud/android": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/nextcloud/android/master/doc/App_Screenshots.png",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/nextcloud/android/master/doc/providing-android-app-logs.png",
-    "https://github.com/user-attachments/assets/713d71c5-3dec-4ec4-a3f2-8d28d025a9c6"
+  "streetcomplete/StreetComplete": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/streetcomplete/StreetComplete/master/metadata/en/images/phoneScreenshots/1_quests.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/streetcomplete/StreetComplete/master/metadata/en/images/phoneScreenshots/2_cycleway.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/streetcomplete/StreetComplete/master/metadata/en/images/phoneScreenshots/3_surface.png"
+  ],
+  "saber-notes/saber": [
+    "https://github.com/saber-notes/saber/raw/main/metadata/en-US/images/phoneScreenshots/1_home.png",
+    "https://github.com/saber-notes/saber/raw/main/metadata/en-US/images/phoneScreenshots/2_editor.png",
+    "https://github.com/saber-notes/saber/raw/main/metadata/en-US/images/phoneScreenshots/3_login.png"
+  ],
+  "AhmadHassan-BTed/Parchment": [],
+  "spacecowboy/Feeder": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/spacecowboy/Feeder/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US_phone_portrait_light_list.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/spacecowboy/Feeder/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US_phone_portrait_dark_list.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/spacecowboy/Feeder/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US_phone_portrait_light_article.png"
+  ],
+  "wikimedia/apps-android-wikipedia": [],
+  "PimpinPumpkin/Vela": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/PimpinPumpkin/Vela/main/docs/screenshots/05-navigation.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/PimpinPumpkin/Vela/main/docs/screenshots/01-map.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/PimpinPumpkin/Vela/main/docs/screenshots/03-place.png"
+  ],
+  "orgzly/orgzly-android": [],
+  "Etar-Group/Etar-Calendar": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Etar-Group/Etar-Calendar/master/metadata/animation.gif",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Etar-Group/Etar-Calendar/master/metadata/en_fdroid.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Etar-Group/Etar-Calendar/master/metadata/en_google_play.png"
   ],
   "FossifyOrg/Calendar": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Calendar/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Calendar/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Calendar/main/fastlane/metadata/android/en-US/images/phoneScreenshots/4_en-US.png"
+  ],
+  "jocmp/capyreader": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/jocmp/capyreader/main/site/capy.png"
+  ],
+  "mudkipme/MoeMemosAndroid": [
+    "https://memos.moe/memos.png"
   ],
   "FossifyOrg/Contacts": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Contacts/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png",
@@ -104,40 +275,115 @@
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Notes/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Notes/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png"
   ],
-  "TeamNewPipe/NewPipe": [],
   "JunkFood02/Seal": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/JunkFood02/Seal/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
     "https://gh-proxy.com/https://raw.githubusercontent.com/JunkFood02/Seal/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
     "https://gh-proxy.com/https://raw.githubusercontent.com/JunkFood02/Seal/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg"
   ],
-  "mihonapp/mihon": [
-    "https://contrib.rocks/image?repo=mihonapp/mihon"
+  "deckerst/aves": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/deckerst/aves_extra/main/screenshots/readme/en/1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/deckerst/aves_extra/main/screenshots/readme/en/2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/deckerst/aves_extra/main/screenshots/readme/en/5.png"
   ],
-  "xbmc/xbmc": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/xbmc/xbmc/master/docs/resources/kodi.gif"
-  ],
-  "AntennaPod/AntennaPod": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/00.png",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/01.png",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/02.png"
-  ],
-  "videolan/vlc-android": [
-    "https://images.videolan.org/images/libvlc_stack.png"
+  "AhmadHassan-BTed/AhSilence": [],
+  "AhmadHassan-BTed/MotionShot": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AhmadHassan-BTed/MotionShot/main/.github/assets/demo1.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AhmadHassan-BTed/MotionShot/main/.github/assets/demo2",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AhmadHassan-BTed/MotionShot/main/.github/assets/demo3.jpg"
   ],
   "FossifyOrg/Gallery": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Gallery/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Gallery/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Gallery/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png"
   ],
-  "mpv-android/mpv-android": [],
-  "jellyfin/jellyfin-android": [],
+  "UnevenSoftware/LeafPic": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/UnevenSoftware/LeafPic/dev/screenshots/1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/UnevenSoftware/LeafPic/dev/screenshots/2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/UnevenSoftware/LeafPic/dev/screenshots/3.png"
+  ],
+  "IacobIonut01/ReFra": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/IacobIonut01/ReFra/main/screenshots/preview.png"
+  ],
+  "anonfaded/FadCam": [
+    "https://github.com/anonfaded/FadCam/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+    "https://github.com/anonfaded/FadCam/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
+    "https://github.com/anonfaded/FadCam/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg"
+  ],
+  "WSTxda/QP-Gallery-Releases": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/WSTxda/QP-Gallery-Releases/master/Images/Screenshots.png"
+  ],
+  "ethereal-developers/OpenScan": [
+    "https://github.com/Ethereal-Developers-Inc/OpenScan/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+    "https://github.com/Ethereal-Developers-Inc/OpenScan/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+    "https://github.com/Ethereal-Developers-Inc/OpenScan/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
+  ],
+  "potatameister/PaperKnife": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/potatameister/PaperKnife/main/assets/preview/screenshot1.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/potatameister/PaperKnife/main/assets/preview/screenshot2.jpg"
+  ],
+  "mokshablr/gander": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/mokshablr/gander/main/docs/screenshots/home.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/mokshablr/gander/main/docs/screenshots/pdf.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/mokshablr/gander/main/docs/screenshots/pdf-night.png"
+  ],
+  "GrapheneOS/Camera": [],
+  "almalence/OpenCamera": [],
+  "LLhon/Android-Video-Editor": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/LLhon/Android-Video-Editor/master/image/01.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/LLhon/Android-Video-Editor/master/image/02.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/LLhon/Android-Video-Editor/master/image/03.png"
+  ],
+  "brave/brave-browser": [],
+  "deniscerri/ytdlnis": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/deniscerri/ytdlnis/main/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/deniscerri/ytdlnis/main/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/deniscerri/ytdlnis/main/fastlane/metadata/android/en-US/images/phoneScreenshots/03.png"
+  ],
+  "OutlineFoundation/outline-apps": [],
+  "Genymobile/gnirehtet": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Genymobile/gnirehtet/master/assets/request.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Genymobile/gnirehtet/master/assets/key.png"
+  ],
+  "Mygod/VPNHotspot": [],
+  "bromite/bromite": [],
   "celzero/rethink-app": [
     "https://github.com/celzero/rethink-app/assets/56958445/618bb47c-586c-41b9-ba1c-f62c2bbc9649",
     "https://github.com/celzero/rethink-app/assets/56958445/c74f3485-7197-4e5b-860f-c2b11c556cee",
     "https://github.com/celzero/rethink-app/assets/56958445/a2032d44-f07c-45e9-801b-7abe0cac0ead"
   ],
+  "nextcloud/android": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/nextcloud/android/master/doc/App_Screenshots.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/nextcloud/android/master/doc/providing-android-app-logs.png",
+    "https://github.com/user-attachments/assets/713d71c5-3dec-4ec4-a3f2-8d28d025a9c6"
+  ],
   "duckduckgo/Android": [],
-  "guardianproject/orbot-android": [],
+  "ProtonVPN/android-app": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ProtonVPN/android-app/master/metadata/en-US/images/phoneScreenshots/2.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ProtonVPN/android-app/master/metadata/en-US/images/phoneScreenshots/3.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ProtonVPN/android-app/master/metadata/en-US/images/phoneScreenshots/4.jpg"
+  ],
+  "ardia-browser/ardia": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ardia-browser/ardia/main/apps/site/src/assets/shots/window.webp",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ardia-browser/ardia/main/apps/site/src/assets/shots/address-sidebar.webp",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ardia-browser/ardia/main/apps/site/src/assets/shots/split.webp"
+  ],
+  "jqssun/android-titanium-browser": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/jqssun/android-titanium-browser/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png"
+  ],
+  "tailscale/tailscale-android": [],
+  "vpnhood/VpnHood": [],
+  "anthonycr/Lightning-Browser": [],
+  "T8RIN/ImageToolbox": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/T8RIN/ImageToolbox/master/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/T8RIN/ImageToolbox/master/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/T8RIN/ImageToolbox/master/fastlane/metadata/android/en-US/images/phoneScreenshots/03.png"
+  ],
+  "KDE/krita": [],
+  "knighthat/Kreate": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/knighthat/Kreate/kreate3/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/knighthat/Kreate/kreate3/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/knighthat/Kreate/kreate3/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg"
+  ],
   "SimpleMobileTools/Simple-Draw": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/SimpleMobileTools/Simple-Draw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.jpeg",
     "https://gh-proxy.com/https://raw.githubusercontent.com/SimpleMobileTools/Simple-Draw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.jpeg",
@@ -148,6 +394,11 @@
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Paint/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png",
     "https://gh-proxy.com/https://raw.githubusercontent.com/FossifyOrg/Paint/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png"
   ],
+  "ente/ente": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ente/ente/main/.github/assets/photos.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ente/ente/main/.github/assets/auth.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ente/ente/main/.github/assets/locker.png"
+  ],
   "beemdevelopment/Aegis": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/beemdevelopment/Aegis/master/metadata/en-US/images/phoneScreenshots/screenshot1.png?raw=true",
     "https://gh-proxy.com/https://raw.githubusercontent.com/beemdevelopment/Aegis/master/metadata/en-US/images/phoneScreenshots/screenshot2.png?raw=true",
@@ -157,11 +408,208 @@
   "Kunzisoft/KeePassDX": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/Kunzisoft/KeePassDX/master/art/screen.jpg"
   ],
+  "PhilippC/keepass2android": [],
+  "stratumauth/app": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/stratumauth/app/master/doc/screenshot1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/stratumauth/app/master/doc/screenshot2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/stratumauth/app/master/doc/screenshot3.png"
+  ],
   "oasisfeng/island": [],
+  "Verlintas/NOIR": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Verlintas/NOIR/main/docs/screenshot.png"
+  ],
+  "guardianproject/orbot-android": [],
+  "AChep/keyguard-app": [
+    "https://github.com/AChep/keyguard-app/blob/master/screenshots/phone/Screenshot_20250825_174631.png",
+    "https://github.com/AChep/keyguard-app/blob/master/screenshots/phone/Screenshot_20250825_174459.png",
+    "https://github.com/AChep/keyguard-app/blob/master/screenshots/phone/Screenshot_20250825_174520.png"
+  ],
+  "blokadaorg/blokada": [],
+  "pass-with-high-score/blockads-android": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/pass-with-high-score/blockads-android/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/pass-with-high-score/blockads-android/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/pass-with-high-score/blockads-android/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"
+  ],
+  "authpass/authpass": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/authpass/authpass/main/_docs/authpass-platform-composition.png"
+  ],
+  "AhmetCanArslan/ShizuWall": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AhmetCanArslan/ShizuWall/main/assets/screenshots/v4.7.2/1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AhmetCanArslan/ShizuWall/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png"
+  ],
   "GrapheneOS/Auditor": [],
   "signalapp/Signal-Android": [],
+  "niedev/RTranslator": [
+    "https://github.com/niedev/RTranslator/blob/v2.00/images/Conversation_image.png",
+    "https://github.com/niedev/RTranslator/blob/v2.00/images/TextTranslation_and_WalkieTalkie.png",
+    "https://github.com/niedev/RTranslator/blob/v2.00/images/get_it_on_github.png"
+  ],
+  "moezbhatti/qksms": [
+    "https://gh-proxy.com/https://user-images.githubusercontent.com/4358785/39079306-a5a409b6-44e5-11e8-8589-b4acd63b636e.jpg"
+  ],
   "element-hq/element-android": [],
+  "QuantumBadger/RedReader": [
+    "https://hosted.weblate.org/widgets/redreader/-/287x66-grey.png"
+  ],
+  "TwidereProject/Twidere-Android": [],
   "mastodon/mastodon-android": [],
+  "aeharding/voyager": [
+    "https://contrib.rocks/image?repo=aeharding/voyager"
+  ],
+  "nonbili/Nora": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/nonbili/Nora/main/metadata/en-US/images/phoneScreenshots/1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/nonbili/Nora/main/metadata/en-US/images/phoneScreenshots/2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/nonbili/Nora/main/metadata/en-US/images/phoneScreenshots/3.png"
+  ],
+  "team-spotube/spotube": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/team-spotube/spotube/master/assets/feature-graphics/readme-hero.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/team-spotube/spotube/master/assets/feature-graphics/readme-mobile.png"
+  ],
+  "Predidit/Kazumi": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Predidit/Kazumi/main/static/screenshot/img_1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Predidit/Kazumi/main/static/screenshot/img_2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Predidit/Kazumi/main/static/screenshot/img_3.png"
+  ],
+  "TeamNewPipe/NewPipe": [],
+  "yuliskov/SmartTube": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/yuliskov/SmartTube/master/images/browse_home.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/yuliskov/SmartTube/master/images/new/compatibility.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/yuliskov/SmartTube/master/images/new/V3GHGvWprmdE1w.jpg"
+  ],
+  "mihonapp/mihon": [
+    "https://contrib.rocks/image?repo=mihonapp/mihon"
+  ],
+  "xbmc/xbmc": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/xbmc/xbmc/master/docs/resources/kodi.gif"
+  ],
+  "MetrolistGroup/Metrolist": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MetrolistGroup/Metrolist/main/fastlane/metadata/android/en-US/images/screenshots/screenshot_1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MetrolistGroup/Metrolist/main/fastlane/metadata/android/en-US/images/screenshots/screenshot_2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MetrolistGroup/Metrolist/main/fastlane/metadata/android/en-US/images/screenshots/screenshot_3.png"
+  ],
+  "maxrave-dev/SimpMusic": [
+    "https://github.com/maxrave-dev/SimpMusic/blob/dev/asset/screenshot/01.png?raw=true",
+    "https://github.com/maxrave-dev/SimpMusic/blob/dev/asset/screenshot/02.png?raw=true",
+    "https://github.com/maxrave-dev/SimpMusic/blob/dev/asset/screenshot/03.png?raw=true"
+  ],
+  "libre-tube/LibreTube": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/libre-tube/LibreTube/master/fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_1.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/libre-tube/LibreTube/master/fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_2.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/libre-tube/LibreTube/master/fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_3.jpg"
+  ],
+  "rukamori/ArchiveTune": [
+    "https://github.com/rukamori/ArchiveTune/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_1.jpg",
+    "https://github.com/rukamori/ArchiveTune/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_2.jpg",
+    "https://github.com/rukamori/ArchiveTune/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_3.jpg"
+  ],
+  "CeuiLiSA/Pixiv-Shaft": [
+    "https://contrib.rocks/image?repo=CeuiLiSA/Pixiv-Shaft"
+  ],
+  "AntennaPod/AntennaPod": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/00.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/01.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/02.png"
+  ],
+  "Moriafly/SaltPlayerSource": [
+    "https://contrib.rocks/image?repo=Moriafly/SaltPlayerSource&columns=12"
+  ],
+  "InfinityLoop1308/PipePipe": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/InfinityLoop1308/PipePipe/main/fastlane/metadata/android/en-US/images/phoneScreenshots/00-v2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/InfinityLoop1308/PipePipe/main/fastlane/metadata/android/en-US/images/phoneScreenshots/01-v3.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/InfinityLoop1308/PipePipe/main/fastlane/metadata/android/en-US/images/phoneScreenshots/02-v3.png"
+  ],
+  "namidaco/namida": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/namidaco/namida-assets/main/screenshots/readme/collection_light_1.webp",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/namidaco/namida-assets/main/screenshots/readme/collection_light_2.webp",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/namidaco/namida-assets/main/screenshots/readme/collection_light_3.webp"
+  ],
+  "czy0729/Bangumi": [
+    "https://gh-proxy.com/https://user-images.githubusercontent.com/13514316/171256692-e131a6ca-a8e7-47c6-aef0-7a195d2820a9.png",
+    "https://github.com/user-attachments/assets/5caae283-c172-4853-92cd-a96e8db9d4c5",
+    "https://github.com/user-attachments/assets/d38ac8b5-255e-4137-9a4d-584ec8e7fb85"
+  ],
+  "z-huang/InnerTune": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/z-huang/InnerTune/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/z-huang/InnerTune/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/z-huang/InnerTune/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/03.png"
+  ],
+  "OuterTune/OuterTune": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/OuterTune/OuterTune/lite/assets/main-interface.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/OuterTune/OuterTune/lite/assets/player.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/OuterTune/OuterTune/lite/assets/ytm-sync.jpg"
+  ],
+  "RetroMusicPlayer/RetroMusicPlayer": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/RetroMusicPlayer/RetroMusicPlayer/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/RetroMusicPlayer/RetroMusicPlayer/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/RetroMusicPlayer/RetroMusicPlayer/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg"
+  ],
+  "tiajinsha/JKVideo": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/tiajinsha/JKVideo/master/public/p1.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/tiajinsha/JKVideo/master/public/p2.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/tiajinsha/JKVideo/master/public/p3.jpg"
+  ],
+  "harmonoid/harmonoid": [
+    "https://github.com/harmonoid/harmonoid/blob/screenshots/macos/light-2/0.webp?raw=true",
+    "https://github.com/harmonoid/harmonoid/blob/screenshots/macos/light-2/1.webp?raw=true",
+    "https://github.com/harmonoid/harmonoid/blob/screenshots/macos/light-2/2.webp?raw=true"
+  ],
+  "cwuom/NeriPlayer": [
+    "https://deploy.workers.cloudflare.com/button"
+  ],
+  "OxygenCobalt/Auxio": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/OxygenCobalt/Auxio/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/shot0.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/OxygenCobalt/Auxio/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/shot1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/OxygenCobalt/Auxio/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/shot2.png"
+  ],
+  "gokadzev/Musify": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/gokadzev/Musify/master/fastlane/metadata/android/en-US/images/phoneScreenshots/01.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/gokadzev/Musify/master/fastlane/metadata/android/en-US/images/phoneScreenshots/02.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/gokadzev/Musify/master/fastlane/metadata/android/en-US/images/phoneScreenshots/03.jpg"
+  ],
+  "vivizzz007/vivi-music": [
+    "https://github.com/vivizzz007/vivi-music/blob/main/NEW-UI/1.png?raw=true",
+    "https://github.com/vivizzz007/vivi-music/blob/main/NEW-UI/2.png?raw=true",
+    "https://github.com/vivizzz007/vivi-music/blob/main/NEW-UI/3.png?raw=true"
+  ],
+  "videolan/vlc-android": [
+    "https://images.videolan.org/images/libvlc_stack.png"
+  ],
+  "Flow-Tube/Flow": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Flow-Tube/Flow/main/Assets/Home.jpeg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Flow-Tube/Flow/main/Assets/VideoPlayer.jpeg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Flow-Tube/Flow/main/Assets/Shorts.jpeg"
+  ],
+  "mpv-android/mpv-android": [],
+  "PaulWoitaschek/Voice": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/PaulWoitaschek/Voice/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/PaulWoitaschek/Voice/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/PaulWoitaschek/Voice/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png"
+  ],
+  "mytv-android/mytv-android": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/mytv-android/mytv-android/main/screenshots/phone.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/mytv-android/mytv-android/main/screenshots/fold.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/mytv-android/mytv-android/main/screenshots/dualscreen.png"
+  ],
+  "anandnet/Harmony-Music": [
+    "https://github.com/anandnet/Harmony-Music/blob/main/cover.png"
+  ],
+  "jellyfin/jellyfin-android": [],
+  "wangchenyan/ponymusic": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/wangchenyan/ponymusic/master/art/screenshot.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/wangchenyan/ponymusic/master/art/video_cover.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/wangchenyan/ponymusic/master/art/app_widget.png"
+  ],
+  "marlboro-advance/mpvEx": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/marlboro-advance/mpvEx/master/fastlane/metadata/android/en-US/images/phoneScreenshots/player.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/marlboro-advance/mpvEx/master/fastlane/metadata/android/en-US/images/phoneScreenshots/folderscreen.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/marlboro-advance/mpvEx/master/fastlane/metadata/android/en-US/images/phoneScreenshots/videoscreen.png"
+  ],
+  "dmzz-yyhyy/LightNovelReader": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/dmzz-yyhyy/LightNovelReader/dev/1.3/assets/light1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/dmzz-yyhyy/LightNovelReader/dev/1.3/assets/light2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/dmzz-yyhyy/LightNovelReader/dev/1.3/assets/light3.png"
+  ],
+  "Anuken/Mindustry": [],
   "dolphin-emu/dolphin": [],
   "hrydgard/ppsspp": [],
   "libretro/RetroArch": [
@@ -169,10 +617,44 @@
     "https://gh-proxy.com/https://raw.githubusercontent.com/libretro/RetroArch/master/docs/rgui-main-menu.jpg",
     "https://gh-proxy.com/https://raw.githubusercontent.com/libretro/RetroArch/master/docs/glui-main-menu.jpg"
   ],
+  "moonlight-stream/moonlight-android": [],
+  "FCL-Team/FoldCraftLauncher": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/FCL-Team/FoldCraftLauncher/main/FCL/src/main/res/drawable/img_app.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/FCL-Team/FoldCraftLauncher/main/.github/images/ui_main_light.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/FCL-Team/FoldCraftLauncher/main/.github/images/ui_main_dark.jpg"
+  ],
+  "Swordfish90/Lemuroid": [
+    "https://github.com/Swordfish90/Lemuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+    "https://github.com/Swordfish90/Lemuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
+    "https://github.com/Swordfish90/Lemuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg"
+  ],
+  "limboemu/limbo": [],
+  "keymapperorg/KeyMapper": [
+    "https://github.com/sds100/KeyMapper/blob/master/app/src/main/ic_launcher-web.png"
+  ],
+  "Trixarian/NetherSX2-patch": [],
+  "xoureldeen/Vectras-VM-Android": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/xoureldeen/Vectras-VM-Android/master/resources/vectrasvm.png"
+  ],
+  "nikita36078/J2ME-Loader": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/nikita36078/J2ME-Loader/master/screenshots/screen.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/nikita36078/J2ME-Loader/master/screenshots/screen2.jpg",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/nikita36078/J2ME-Loader/master/screenshots/screen3.jpg"
+  ],
+  "rafaelvcaetano/melonDS-android": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/rafaelvcaetano/melonDS-android/master/.github/images/screenshot_mobile0.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/rafaelvcaetano/melonDS-android/master/.github/images/screenshot_mobile1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/rafaelvcaetano/melonDS-android/master/.github/images/screenshot_mobile2.png"
+  ],
+  "ccch1mneyyy/dsh-Go": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/docs/assets/pet-deepy-typing-zh-light.gif",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/docs/assets/pet-deepy-happy-zh-light.gif",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/docs/assets/pet-deepy-notification-zh-light.gif"
+  ],
   "wangzan101/Mika": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/wangzan101/Mika/main/docs/media/wechat-send-side.gif",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/wangzan101/Mika/main/docs/media/wechat-group.gif",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/wangzan101/Mika/main/docs/media/amazon-cart.gif"
+    "https://gh-proxy.com/https://raw.githubusercontent.com/wangzan101/Mika/main/docs/media/readme/app-ask-screen-save.webp",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/wangzan101/Mika/main/docs/media/readme/ask-screen-reply.webp",
+    "https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12"
   ],
   "AAswordman/Operit": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/AAswordman/Operit/main/docs/assets/readme/operit2-matrix-cards-en.png",
@@ -182,13 +664,40 @@
   "rikkahub/rikkahub": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/rikkahub/rikkahub/master/docs/img/poster.png"
   ],
+  "Chevey339/kelivo": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Chevey339/kelivo/master/docx/screenshot_1.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Chevey339/kelivo/master/docx/screenshot_2.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Chevey339/kelivo/master/docx/screenshot_3.png"
+  ],
   "xororz/local-dream": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/xororz/local-dream/master/assets/demo1.jpg"
   ],
+  "CherryHQ/cherry-studio-app": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/CherryHQ/cherry-studio-app/main/.github/images/readme/chat.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/CherryHQ/cherry-studio-app/main/.github/images/readme/paintings.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/CherryHQ/cherry-studio-app/main/.github/images/readme/plugins.png"
+  ],
+  "DSH-APP/DSHA": [],
   "off-grid-ai/OGAM": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/off-grid-ai/OGAM/main/demo-gifs/onboarding.gif",
     "https://gh-proxy.com/https://raw.githubusercontent.com/off-grid-ai/OGAM/main/demo-gifs/text-gen.gif",
     "https://gh-proxy.com/https://raw.githubusercontent.com/off-grid-ai/OGAM/main/demo-gifs/image-gen.gif"
+  ],
+  "wangzhishou/OneBox": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/wangzhishou/OneBox/main/.github/readme/intro-en.jpg?v=2"
+  ],
+  "sosauce/Chocola": [
+    "https://github.com/user-attachments/assets/3bcbb861-170e-457e-99f8-79680b6ae980",
+    "https://github.com/user-attachments/assets/af69ecf5-63b1-4d76-ba5f-c742fe1c5f9b",
+    "https://github.com/user-attachments/assets/f4568708-c690-4009-a990-fe7071a61fdd"
+  ],
+  "jackwener/DSH-Android": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/jackwener/DSH-Android/main/docs/screenshots/hero.webp",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/jackwener/DSH-Android/main/docs/screenshots/showcase-dark.webp"
+  ],
+  "nano-muse/nanoMuse": [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/nanomuse-cover.png",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/devices-loop.png"
   ],
   "ShiftHackZ/SDAI-KMP": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/ShiftHackZ/SDAI-KMP/master/docs/screenshots/site/readme-row-1.png",
@@ -196,18 +705,5 @@
   ],
   "Taewan-P/gpt_mobile": [
     "https://gh-proxy.com/https://raw.githubusercontent.com/Taewan-P/gpt_mobile/main/images/screenshots.webp"
-  ],
-  "Chevey339/kelivo": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/Chevey339/kelivo/master/docx/screenshot_1.png",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/Chevey339/kelivo/master/docx/screenshot_2.png",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/Chevey339/kelivo/master/docx/screenshot_3.png"
-  ],
-  "nano-muse/nanoMuse": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/nanomuse-cover.png",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/devices-loop.png"
-  ],
-  "jackwener/DSH-Android": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/jackwener/DSH-Android/main/docs/screenshots/hero.webp",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/jackwener/DSH-Android/main/docs/screenshots/showcase-dark.webp"
   ]
 }

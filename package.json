@@ -1,7 +1,7 @@
 {
   "name": "toolark-android",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "ToolArk 工具方舟 · Android 版 —— GitHub 优质开源 Android 应用聚合市场",
   "scripts": {
@@ -13,7 +13,8 @@
     "cap:apk": "cap build android",
     "selfcheck": "python scripts/selfcheck.py",
     "release": "python scripts/release.py",
-    "health": "python scripts/health_check.py"
+    "health": "python scripts/health_check.py",
+    "test": "tsx scripts/smoke-test.mts && tsx scripts/test-updates.mts"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
@@ -31,6 +32,7 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "sharp": "^0.35.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.2",
     "vite": "^6.0.5",
     "ws": "^8.23.1"

@@ -6,10 +6,13 @@ import { AppStateContext, useAppState } from './lib/appState';
 import { getFavorites, toggleFavorite as toggleFav } from './lib/favorites';
 import { detectInstalled } from './lib/installed';
 import { resolveDownloadUrl } from './lib/download';
-import { apkDownload } from './lib/apkDownload';
-import DownloadSheet from './components/DownloadSheet';
+import { downloads } from './lib/apkDownload';
+import DownloadsPage from './components/DownloadsPage';
+import DownloadMiniBar from './components/DownloadMiniBar';
+import UpdatesPage from './components/UpdatesPage';
+import { installErrorHandlers } from './lib/errorLog';
 
-type TabId = 'today' | 'apps' | 'search' | 'profile';
+type TabId = 'today' | 'apps' | 'updates' | 'search' | 'profile';
 
 /* ---------- 图标（iOS SF Symbols 风格线性图标） ---------- */
 type SvgProps = { className?: string; style?: React.CSSProperties };
@@ -45,6 +48,18 @@ const Svg = {
   star: (p: SvgProps) => (
     <svg {...p} viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.6 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" />
+    </svg>
+  ),
+  // 更新：圆形箭头
+  updates: (p: SvgProps) => (
+    <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 12a9 9 0 1 1-3-6.7" /><path d="M21 4v5h-5" />
+    </svg>
+  ),
+  // 下载：向下箭头入托盘
+  download: (p: SvgProps) => (
+    <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M4 21h16" />
     </svg>
   ),
 };
@@ -150,7 +165,7 @@ function AppRow({ app, rank, onOpen, onGet }: {
   app: AppItem; rank?: number; onOpen: () => void; onGet: () => void;
 }) {
   const { favorites, installed } = useAppState();
-  const isInstalled = installed.has(app.packageName) && !!app.packageName;
+  const isInstalled = installed.has(app.id);
   const isFav = favorites.includes(app.fullName);
   const badge = isInstalled ? <span className="installed-badge">已安装</span> : isFav ? <span className="fav-badge">★</span> : null;
   if (rank !== undefined) {
@@ -261,10 +276,26 @@ function TodayPage({ onOpen, onGet, goSearch, goCategory }: {
 function AppsPage({ onOpen, onGet, goSearch }: { onOpen: (a: AppItem) => void; onGet: (a: AppItem) => void; goSearch: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [cat, setCat] = useState<CategoryId | 'all' | 'fav'>('all');
+  const [sort, setSort] = useState<'stars' | 'recent' | 'name'>(() => (localStorage.getItem('toolark-sort') as 'stars' | 'recent' | 'name') || 'stars');
   const { favorites } = useAppState();
-  const list = cat === 'all' ? uniqueApps() : cat === 'fav'
+
+  const base = cat === 'all' ? uniqueApps() : cat === 'fav'
     ? uniqueApps().filter(a => favorites.includes(a.fullName))
     : appsOf(cat);
+
+  const list = useMemo(() => {
+    const arr = [...base];
+    if (sort === 'stars') arr.sort((a, b) => b.stars - a.stars);
+    else if (sort === 'recent') arr.sort((a, b) => (b.lastUpdate || '').localeCompare(a.lastUpdate || ''));
+    else arr.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'));
+    return arr;
+  }, [base, sort]);
+
+  const changeSort = (s: 'stars' | 'recent' | 'name') => {
+    haptic();
+    setSort(s);
+    try { localStorage.setItem('toolark-sort', s); } catch { /* 忽略 */ }
+  };
   return (
     <div className="page scroll" onScroll={(e) => setScrolled((e.target as HTMLElement).scrollTop > 8)}>
       <NavBar eyebrow="TOOLARK · 工具方舟" title="App" subtitle={`${uniqueApps().length} 款开源 Android 应用`} onSearch={goSearch} scrolled={scrolled} />
@@ -275,7 +306,13 @@ function AppsPage({ onOpen, onGet, goSearch }: { onOpen: (a: AppItem) => void; o
           <button key={c.id} className={`cat-chip ${cat === c.id ? 'active' : ''}`} onClick={() => setCat(c.id)}>{c.icon} {c.name}</button>
         ))}
       </div>
-      <div className="section" style={{ marginTop: 16 }}>
+      <div className="sort-row">
+        {([['stars', '最热'], ['recent', '最近更新'], ['name', '名称']] as const).map(([k, label]) => (
+          <button key={k} className={`sort-chip ${sort === k ? 'active' : ''}`} onClick={() => changeSort(k)}>{label}</button>
+        ))}
+      </div>
+
+      <div className="section" style={{ marginTop: 14 }}>
         <div className="section-head">
           <span className="section-title">{cat === 'all' ? '全部应用' : cat === 'fav' ? '我的收藏' : getCategory(cat).name}</span>
           <span className="section-action">{list.length} 款</span>
@@ -288,9 +325,35 @@ function AppsPage({ onOpen, onGet, goSearch }: { onOpen: (a: AppItem) => void; o
 }
 
 /* ---------- 搜索页 ---------- */
+const HISTORY_KEY = 'toolark-search-history';
+
+function getHistory(): string[] {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { return []; }
+}
+
+function pushHistory(q: string) {
+  const v = q.trim();
+  if (v.length < 1) return;
+  const list = [v, ...getHistory().filter(x => x !== v)].slice(0, 10);
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch { /* 忽略 */ }
+}
+
 function SearchPage({ onOpen, onGet }: { onOpen: (a: AppItem) => void; onGet: (a: AppItem) => void }) {
   const [q, setQ] = useState('');
+  const [history, setHistory] = useState<string[]>(() => getHistory());
   const results = useMemo(() => searchApps(q).slice(0, 40), [q]);
+
+  // 停止输入 1 秒后记入历史，避免每个字符都写一次
+  useEffect(() => {
+    if (q.trim().length < 1) return;
+    const t = setTimeout(() => { pushHistory(q); setHistory(getHistory()); }, 1000);
+    return () => clearTimeout(t);
+  }, [q]);
+
+  const clearHistory = () => {
+    try { localStorage.removeItem(HISTORY_KEY); } catch { /* 忽略 */ }
+    setHistory([]);
+  };
   return (
     <div className="page scroll search-page">
       <div className="search-input-wrap">
@@ -302,6 +365,19 @@ function SearchPage({ onOpen, onGet }: { onOpen: (a: AppItem) => void; onGet: (a
       </div>
       {!q ? (
         <>
+          {history.length > 0 && (
+            <div className="section" style={{ marginTop: 18 }}>
+              <div className="section-head">
+                <span className="section-title">最近搜索</span>
+                <button className="section-action" onClick={clearHistory}>清空</button>
+              </div>
+              <div className="hot-tags">
+                {history.map(h => (
+                  <button key={h} className="hot-tag" onClick={() => { haptic(); setQ(h); }}>{h}</button>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="section" style={{ marginTop: 18 }}>
             <div className="section-head"><span className="section-title">热门搜索</span></div>
             <div className="hot-tags">
@@ -340,7 +416,7 @@ function DetailPage({ app, onClose, onGet }: {
   app: AppItem; onClose: () => void; onGet: (a: AppItem) => void;
 }) {
   const { favorites, installed, toggleFavorite } = useAppState();
-  const isInstalled = !!app.packageName && installed.has(app.packageName);
+  const isInstalled = installed.has(app.id);
   const isFav = favorites.includes(app.fullName);
   const onToggleFavorite = () => {
     const added = toggleFavorite(app.fullName);
@@ -488,16 +564,19 @@ function CategoryPage({ cat, onBack, onOpen, onGet }: {
 const TABS: { id: TabId; label: string; icon: (p: SvgProps) => JSX.Element }[] = [
   { id: 'today', label: '今日', icon: Svg.today },
   { id: 'apps', label: 'App', icon: Svg.apps },
+  { id: 'updates', label: '更新', icon: Svg.updates },
   { id: 'search', label: '搜索', icon: Svg.search },
   { id: 'profile', label: '我的', icon: Svg.profile },
 ];
 
 export default function App() {
+  installErrorHandlers();
   const [tab, setTab] = useState<TabId>(() => {
     const h = location.hash;
     if (h === '#settings') return 'profile';
     if (h === '#apps') return 'apps';
     if (h === '#search') return 'search';
+    if (h === '#updates') return 'updates';
     return 'today';
   });
   // 支持 #app/<id> 直接打开详情，便于调试与分享
@@ -507,6 +586,8 @@ export default function App() {
     return APPS.find(a => a.id === m[1] || a.fullName.toLowerCase() === m[1].toLowerCase()) || null;
   });
   const [category, setCategory] = useState<CategoryId | null>(null);
+  // 下载管理页（独立全屏，可从「更新」页或底部进度条进入）
+  const [showDownloads, setShowDownloads] = useState(() => location.hash === '#downloads');
   const { mode: themeMode, setThemeMode } = useTheme();
   const { msg, show } = useToast();
   const [favorites, setFavorites] = useState<string[]>(() => getFavorites());
@@ -542,12 +623,16 @@ export default function App() {
   const openApp = (a: AppItem) => { haptic(); setDetail(a); };
   // 「获取」直达 GitHub Releases 下载页（有 releases 的仓库），否则回仓库首页
   const getApp = async (a: AppItem) => {
-    show(`正在查找 ${a.name} 的下载地址…`);
+    // 移动网络下提醒，避免用户不知情消耗流量（APK 常见几十 MB）
+    const conn = (navigator as unknown as { connection?: { type?: string; effectiveType?: string } }).connection;
+    const cellular = conn?.type === 'cellular' || /2g|3g|4g/i.test(conn?.effectiveType || '');
+    show(cellular ? `移动网络下载中，注意流量 · ${a.name}` : `正在查找 ${a.name} 的下载地址…`);
     const url = await resolveDownloadUrl(a);
     if (/\.apk($|\?)/i.test(url)) {
-      // 有 APK 直链：应用内下载 + 安装
+      // 有 APK 直链：进下载队列
       const name = url.split('/').pop()?.split('?')[0] || `${a.id}.apk`;
-      apkDownload.download(url, name);
+      downloads.enqueue({ appId: a.id, appName: a.name, iconUrl: a.iconUrl ? mirrorImg(a.iconUrl) : '', url, fileName: name });
+      show(`已加入下载队列`);
     } else {
       // 没有 APK asset：只能跳 Releases 页让用户自己选
       show(`该项目未提供 APK 直链，正在打开下载页…`);
@@ -559,13 +644,14 @@ export default function App() {
   // 物理返回键（Android）：pop 页面栈；栈空时交给原生插件退出
   useEffect(() => {
     (window as unknown as { toolarkBack: () => void }).toolarkBack = () => {
+      if (showDownloads) { setShowDownloads(false); return; }
       if (detail) { setDetail(null); return; }
       if (category) { setCategory(null); return; }
       (window as unknown as { ToolarkNav?: { exitIfIdle: (o: { idle: boolean }) => Promise<unknown> } })
         .ToolarkNav?.exitIfIdle({ idle: true }).catch(() => {});
     };
     return () => { delete (window as unknown as { toolarkBack?: () => void }).toolarkBack; };
-  }, [detail, category]);
+  }, [detail, category, showDownloads]);
 
   const appState = { favorites, installed, toggleFavorite, openApp: (fullName: string) => {
     const a = APPS.find(x => x.fullName === fullName);
@@ -577,11 +663,27 @@ export default function App() {
     <div className="app-shell">
       {tab === 'today' && <TodayPage key="today" onOpen={openApp} onGet={getApp} goSearch={() => switchTab('search')} goCategory={(c) => { haptic(); setCategory(c); }} />}
       {tab === 'apps' && <AppsPage key="apps" onOpen={openApp} onGet={getApp} goSearch={() => switchTab('search')} />}
+      {tab === 'updates' && (
+        <UpdatesPage
+          installedApps={uniqueApps().filter(a => installed.has(a.id))}
+          onOpen={openApp}
+          onUpdate={(a) => { void getApp(a); }}
+          onToast={show}
+        />
+      )}
       {tab === 'search' && <SearchPage key="search" onOpen={openApp} onGet={getApp} />}
-      {tab === 'profile' && <SettingsPage themeMode={themeMode} onThemeMode={setThemeMode} onOpenUrl={openExternal} onToast={show} />}
+      {tab === 'profile' && <SettingsPage
+          themeMode={themeMode}
+          onThemeMode={setThemeMode}
+          onOpenUrl={openExternal}
+          onToast={show}
+          onGoUpdates={() => switchTab('updates')}
+          onGoDownloads={() => setShowDownloads(true)}
+        />}
 
       {category && <CategoryPage cat={category} onBack={() => setCategory(null)} onOpen={openApp} onGet={getApp} />}
       {detail && <DetailPage key={detail.id} app={detail} onClose={() => setDetail(null)} onGet={getApp} />}
+      {showDownloads && <div className="overlay-page"><DownloadsPage onClose={() => setShowDownloads(false)} /></div>}
 
       <div className="tabbar">
         {TABS.map(t => (
@@ -594,7 +696,7 @@ export default function App() {
 
       {msg && <div className="toast">{msg}</div>}
       <UpdateDialog onOpenUrl={openExternal} />
-      <DownloadSheet />
+      <DownloadMiniBar onOpen={() => setShowDownloads(true)} />
     </div>
     </AppStateContext.Provider>
   );

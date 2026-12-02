@@ -36,6 +36,9 @@ jobs:
       - name: Self check (data / version / signing config)
         run: python scripts/selfcheck.py
 
+      - name: Smoke tests (data / search / version / updates)
+        run: npm test
+
   apk-smoke:
     needs: build
     runs-on: ubuntu-latest

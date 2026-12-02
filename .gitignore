@@ -35,3 +35,4 @@ reports/candidates.json
 reports/*-log*.txt
 reports/oc.json
 reports/online-check.json
+reports/shots-backup.json
